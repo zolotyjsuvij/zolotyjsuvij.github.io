@@ -15,6 +15,7 @@
       --ink: #1C2320;
       --muted: #56635D;
       --ok: #1E6B47;
+      --err: #A63A3A;
       --soon: #9E6B1E;
       --radius: 18px;
     }
@@ -32,412 +33,171 @@
       line-height: 1.58;
     }
 
-    .wrap {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 0 18px;
-    }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 18px; }
 
-    /* Top bar */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
+      position: sticky; top: 0; z-index: 40;
       backdrop-filter: blur(10px);
       background: rgba(24, 66, 51, 0.94);
       border-bottom: 1px solid rgba(243, 228, 194, 0.35);
       color: #FFFDF8;
     }
     .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 0;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 0; flex-wrap: wrap;
     }
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: Georgia, serif;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      text-decoration: none;
-      color: #FFFDF8;
+      display: flex; align-items: center; gap: 10px;
+      font-family: Georgia, serif; font-weight: 700;
+      text-decoration: none; color: #FFFDF8;
     }
     .seal {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
+      width: 34px; height: 34px; border-radius: 50%;
       background: linear-gradient(135deg, #F3D48E, var(--gold));
-      color: var(--emerald);
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 15px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+      color: var(--emerald); display: grid; place-items: center;
+      font-weight: 900; font-size: 15px;
     }
-    .nav-links {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
     .nav-links a {
-      color: #E8F2ED;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 999px;
+      color: #E8F2ED; text-decoration: none; font-size: 13px; font-weight: 600;
+      padding: 6px 11px; border-radius: 999px;
       border: 1px solid rgba(243, 228, 194, 0.25);
     }
-    .nav-links a:hover {
-      background: rgba(243, 228, 194, 0.16);
-      color: #FFFDF8;
-    }
+    .nav-links a:hover { background: rgba(243, 228, 194, 0.16); color: #FFFDF8; }
 
-    /* Hero */
     .hero {
       background: linear-gradient(145deg, #113025 0%, var(--emerald) 55%, var(--emerald-2) 100%);
-      color: #FFFDF8;
-      padding: 54px 0 48px;
+      color: #FFFDF8; padding: 50px 0 44px;
       border-bottom: 4px solid var(--gold);
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 82% 25%, rgba(243, 212, 142, 0.18), transparent 48%);
-      pointer-events: none;
     }
     .hero-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 0.95fr;
-      gap: 28px;
-      align-items: center;
-      position: relative;
-      z-index: 1;
+      display: grid; grid-template-columns: 1.3fr 0.95fr;
+      gap: 28px; align-items: center;
     }
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #F4D794;
-      background: rgba(255,255,255,0.09);
-      border: 1px solid rgba(244, 215, 148, 0.45);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
+      display: inline-flex; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: #F4D794;
+      background: rgba(255,255,255,0.09); border: 1px solid rgba(244, 215, 148, 0.45);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
     }
     .hero h1 {
-      margin: 0 0 12px;
-      font-family: Georgia, serif;
-      font-size: clamp(30px, 4.8vw, 48px);
-      line-height: 1.12;
-      color: #FFFDF8;
+      margin: 0 0 12px; font-family: Georgia, serif;
+      font-size: clamp(28px, 4.6vw, 46px); line-height: 1.12;
     }
-    .hero p {
-      margin: 0 0 22px;
-      font-size: 16px;
-      color: #DCE9E2;
-      max-width: 610px;
-    }
-    .hero-cta {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .hero p { margin: 0 0 20px; font-size: 15.5px; color: #DCE9E2; max-width: 610px; }
+    .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 14px;
-      text-decoration: none;
-      border: 1.5px solid transparent;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 17px; border-radius: 12px; font-weight: 700;
+      font-size: 14px; text-decoration: none; border: 1.5px solid transparent;
+      cursor: pointer; transition: transform 0.15s ease;
     }
     .btn:hover { transform: translateY(-1px); }
-    .btn-gold {
-      background: linear-gradient(135deg, #F4D794, var(--gold));
-      color: #1A140B;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
-    }
-    .btn-ghost {
-      background: rgba(255,255,255,0.1);
-      color: #FFFDF8;
-      border-color: rgba(243, 228, 194, 0.5);
-    }
+    .btn-gold { background: linear-gradient(135deg, #F4D794, var(--gold)); color: #1A140B; }
+    .btn-ghost { background: rgba(255,255,255,0.1); color: #FFFDF8; border-color: rgba(243, 228, 194, 0.5); }
 
     .hero-card {
       background: rgba(255, 253, 248, 0.08);
       border: 1.5px solid rgba(243, 228, 194, 0.45);
-      border-radius: var(--radius);
-      padding: 20px;
+      border-radius: var(--radius); padding: 20px;
     }
-    .hero-card h2 {
-      margin: 0 0 8px;
-      font-family: Georgia, serif;
-      font-size: 19px;
-      color: #F4D794;
-    }
+    .hero-card h2 { margin: 0 0 8px; font-family: Georgia, serif; font-size: 19px; color: #F4D794; }
     .try-box {
-      background: var(--paper);
-      color: var(--ink);
-      border-radius: 14px;
-      padding: 14px;
-      margin-top: 10px;
-      border: 1px solid var(--gold-soft);
+      background: var(--paper); color: var(--ink);
+      border-radius: 14px; padding: 14px; margin-top: 10px;
     }
-    .try-clause {
-      font-family: Georgia, serif;
-      font-size: 14px;
-      margin: 0 0 10px;
-    }
-    .try-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .try-clause { font-family: Georgia, serif; font-size: 14px; margin: 0 0 10px; }
+    .try-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .chip-btn {
-      padding: 7px 11px;
-      border-radius: 10px;
-      border: 1.5px solid var(--emerald);
-      background: #FFFDF8;
-      color: var(--emerald);
-      font-weight: 700;
-      font-size: 12.5px;
-      cursor: pointer;
+      padding: 7px 11px; border-radius: 10px;
+      border: 1.5px solid var(--emerald); background: #FFFDF8;
+      color: var(--emerald); font-weight: 700; font-size: 12.5px; cursor: pointer;
     }
-    .chip-btn.active {
-      background: var(--emerald);
-      color: #FFFDF8;
-    }
+    .chip-btn.active { background: var(--emerald); color: #FFFDF8; }
     .try-result {
-      margin-top: 10px;
-      font-size: 13px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #EEF6F1;
-      border-left: 4px solid var(--ok);
+      margin-top: 10px; font-size: 13px; padding: 10px 12px;
+      border-radius: 10px; background: #EEF6F1; border-left: 4px solid var(--ok);
       display: none;
     }
 
-    /* Sections */
-    section.block {
-      padding: 40px 0;
-    }
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
+    section.block { padding: 36px 0; }
     .sec-head h2 {
-      margin: 0;
-      font-family: Georgia, serif;
-      font-size: clamp(22px, 3vw, 30px);
-      color: var(--emerald);
+      margin: 0; font-family: Georgia, serif;
+      font-size: clamp(22px, 3vw, 30px); color: var(--emerald);
     }
-    .sec-head p {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 14.5px;
-      max-width: 640px;
-    }
+    .sec-head p { margin: 4px 0 18px; color: var(--muted); font-size: 14.5px; max-width: 680px; }
 
-    /* Filter bar */
     .filter-panel {
-      background: var(--paper);
-      border: 1.5px solid var(--gold-soft);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      margin-bottom: 22px;
-      display: grid;
-      gap: 12px;
-      box-shadow: 0 6px 20px rgba(24, 66, 51, 0.05);
+      background: var(--paper); border: 1.5px solid var(--gold-soft);
+      border-radius: var(--radius); padding: 14px 16px; margin-bottom: 20px;
+      display: grid; gap: 10px;
     }
-    .filter-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .filter-label {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--emerald);
-      min-width: 110px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      font-size: 12px; font-weight: 800; color: var(--emerald);
+      min-width: 96px; text-transform: uppercase; letter-spacing: 0.05em;
     }
 
-    /* Catalog grid */
     .catalog-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 16px;
     }
     .item-card {
-      background: var(--paper);
-      border: 1.5px solid #DECFA9;
-      border-radius: var(--radius);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 8px 24px rgba(24, 66, 51, 0.06);
-      transition: transform 0.16s ease, border-color 0.16s ease;
+      background: var(--paper); border: 1.5px solid #DECFA9;
+      border-radius: var(--radius); padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      box-shadow: 0 6px 20px rgba(24, 66, 51, 0.05);
     }
-    .item-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--gold);
-    }
-    .item-card.dimmed {
-      opacity: 0.42;
-      filter: grayscale(0.35);
-    }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .tag {
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #EEF5F1;
-      color: var(--emerald);
-    }
-    .status {
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .status.live { background: #E3F4EB; color: var(--ok); }
+    .item-card.hidden-card { display: none; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tag { font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #EEF5F1; color: var(--emerald); }
+    .status { font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+    .status.available { background: #E3F4EB; color: var(--ok); }
     .status.soon { background: #FDF1DC; color: var(--soon); }
-    .item-card h3 {
-      margin: 8px 0 6px;
-      font-family: Georgia, serif;
-      font-size: 20px;
-      color: var(--emerald);
-    }
-    .meta-line {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--soon);
-      margin-bottom: 8px;
-    }
-    .benefits {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 13.8px;
-      color: var(--ink);
-    }
-    .benefits li { margin-bottom: 5px; }
+    .item-card h3 { margin: 8px 0 4px; font-family: Georgia, serif; font-size: 19px; color: var(--emerald); }
+    .meta-line { font-size: 12.5px; font-weight: 700; color: var(--soon); margin-bottom: 6px; }
+    .benefit-txt { font-size: 13.6px; color: var(--ink); margin: 0 0 8px; }
+    .kit-list { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+    .kit-list li { margin-bottom: 3px; }
     .card-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      border-top: 1px dashed #DECFA9;
-      padding-top: 12px;
-      flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; border-top: 1px dashed #DECFA9; padding-top: 12px; flex-wrap: wrap;
     }
-    .link-action {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--emerald);
-      text-decoration: none;
-    }
+    .link-action { font-size: 13px; font-weight: 800; color: var(--emerald); text-decoration: none; }
     .link-action:hover { text-decoration: underline; }
-    .muted-note { font-size: 12.5px; color: var(--muted); }
 
-    /* Growth chain */
-    .chain {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
+    /* Teaser Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(17, 36, 28, 0.62);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 100;
     }
-    .step {
-      background: var(--paper);
-      border: 1.5px solid var(--gold-soft);
-      border-radius: 16px;
-      padding: 16px;
-      position: relative;
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      max-width: 540px; width: 100%; background: var(--paper);
+      border: 2px solid var(--gold); border-radius: 18px; padding: 20px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.28);
     }
-    .step-num {
-      font-size: 11.5px;
-      font-weight: 900;
-      color: var(--soon);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    .modal-card h3 { margin: 0 0 8px; font-family: Georgia, serif; color: var(--emerald); }
+    .modal-opt {
+      width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 8px;
+      border-radius: 10px; border: 1.5px solid #D5C7A3; background: #FFFDF8;
+      font-size: 13.5px; cursor: pointer; color: var(--ink); font-family: inherit;
     }
-    .step h3 {
-      margin: 4px 0 6px;
-      font-family: Georgia, serif;
-      font-size: 17px;
-      color: var(--emerald);
+    .modal-opt:hover:not(:disabled) { border-color: var(--emerald); background: #EEF6F1; }
+    .modal-opt.ok { background: #E3F4EB; border-color: var(--ok); color: var(--ok); font-weight: 700; }
+    .modal-opt.err { background: #FDECEC; border-color: var(--err); color: var(--err); }
+    .modal-fb {
+      margin-top: 8px; padding: 10px 12px; border-radius: 10px;
+      font-size: 13.2px; display: none;
     }
-    .step p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
-    /* Roles strip */
-    .roles-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
-    }
-    .role-box {
-      background: var(--paper);
-      border-left: 5px solid var(--emerald);
-      border-radius: 14px;
-      padding: 18px;
-      border-top: 1px solid #E5DEC9;
-      border-right: 1px solid #E5DEC9;
-      border-bottom: 1px solid #E5DEC9;
-    }
-    .role-box.gold-border { border-left-color: var(--gold); }
-    .role-box h3 { margin: 0 0 6px; color: var(--emerald); font-family: Georgia, serif; }
-    .role-box p { margin: 0 0 12px; font-size: 13.8px; color: var(--muted); }
 
     footer {
-      background: var(--emerald);
-      color: #DCE9E2;
-      padding: 24px 0;
-      margin-top: 24px;
-      font-size: 13.5px;
+      background: var(--emerald); color: #DCE9E2; padding: 24px 0;
+      margin-top: 24px; font-size: 13.5px;
     }
-    .foot-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     footer a { color: #F4D794; text-decoration: none; font-weight: 600; }
   </style>
 </head>
@@ -446,14 +206,11 @@
     <div class="wrap topbar-inner">
       <a class="brand" href="#top">
         <span class="seal">ЗС</span>
-        <span>Золотий Сувій</span>
+        <span>Золотий Сувій · ДАРІКСАНВІКІ</span>
       </a>
       <nav class="nav-links">
-        <a href="#navigator">Навігатор</a>
-        <a href="#chain">Ланцюжок зростання</a>
-        <a href="#roles">Для кого</a>
-        <a href="specknyha/batky.html">Батькам</a>
-        <a href="specknyha/vchytel.html">Вчителям</a>
+        <a href="#navigator">Каталог (7 книг + 8 зошитів)</a>
+        <a href="https://instagram.com/zolotyjsuvij" target="_blank" rel="noopener">Замовити / Instagram</a>
       </nav>
     </div>
   </header>
@@ -461,12 +218,12 @@
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow">Освітньо-правова та фінансова екосистема</div>
+        <div class="eyebrow">Освітньо-правова та фінансова екосистема · 3,5–99 років</div>
         <h1>Книги, які вчать читати не лише рядки, а й наслідки</h1>
-        <p>Серія «Золотий Сувій» поєднує сюжетні історії, робочі зошити та інтерактивні тренажери — щоб діти вчилися впевнено діяти в житті, а батьки й вчителі мали готові інструменти без зайвої рутини.</p>
+        <p>Серія «Золотий Сувій» поєднує віршовані букварі, сюжетні казки, робочі зошити та інтерактивні QR-тренажери — щоб діти вчилися впевнено діяти в житті, а батьки й вчителі мали готові інструменти.</p>
         <div class="hero-cta">
-          <a class="btn btn-gold" href="#navigator">Підібрати під вік</a>
-          <a class="btn btn-ghost" href="specknyha/">Відкрити тренажер учня</a>
+          <a class="btn btn-gold" href="#navigator">Підібрати книгу або зошит</a>
+          <a class="btn btn-ghost" href="https://instagram.com/zolotyjsuvij" target="_blank" rel="noopener">Написати в Instagram ↗</a>
         </div>
       </div>
 
@@ -488,195 +245,84 @@
   <main class="wrap">
     <section class="block" id="navigator">
       <div class="sec-head">
-        <div>
-          <h2>Навігатор книг, зошитів і тренажерів</h2>
-          <p>Оберіть вік і роль — ми підсвітимо найдоречніші матеріали. Нові томи та зошити додаватимуться сюди без зміни старих QR-кодів.</p>
-        </div>
+        <h2>Навігатор книг і робочих зошитів</h2>
+        <p>Оберіть вік дитини або формат — і спробуйте пробну задачу-тизер до будь-якої книги чи зошита прямо на вітрині. Доступ до повних тренажерів відкривається за QR-кодами всередині друкованих видань.</p>
       </div>
 
       <div class="filter-panel">
         <div class="filter-row" id="ageFilters">
           <span class="filter-label">Вік дитини</span>
           <button type="button" class="chip-btn active" data-age="all">Усі віки</button>
-          <button type="button" class="chip-btn" data-age="kids">6–9 років</button>
-          <button type="button" class="chip-btn" data-age="teen">10–14 років</button>
-          <button type="button" class="chip-btn" data-age="senior">15+ і дорослі</button>
+          <button type="button" class="chip-btn" data-age="3-5">3,5–5 років</button>
+          <button type="button" class="chip-btn" data-age="6-9">6–9 років</button>
+          <button type="button" class="chip-btn" data-age="10-14">10–14 років</button>
+          <button type="button" class="chip-btn" data-age="15+">15+ і дорослі</button>
         </div>
-        <div class="filter-row" id="roleFilters">
-          <span class="filter-label">Хто обирає</span>
-          <button type="button" class="chip-btn active" data-role="all">Усі ролі</button>
-          <button type="button" class="chip-btn" data-role="child">Дитина / Учень</button>
-          <button type="button" class="chip-btn" data-role="parent">Батьки</button>
-          <button type="button" class="chip-btn" data-role="teacher">Вчитель</button>
+        <div class="filter-row" id="typeFilters">
+          <span class="filter-label">Формат</span>
+          <button type="button" class="chip-btn active" data-type="all">Усе разом</button>
+          <button type="button" class="chip-btn" data-type="book">Книги (7 + анонс)</button>
+          <button type="button" class="chip-btn" data-type="workbook">Робочі зошити (8)</button>
         </div>
       </div>
 
       <div class="catalog-grid" id="catalogGrid"></div>
     </section>
-
-    <section class="block" id="chain">
-      <div class="sec-head">
-        <div>
-          <h2>Як росте ланцюжок серії</h2>
-          <p>Від першої розмови про правила та гроші — до впевненої навігації в договорах, доказах і відповідальності.</p>
-        </div>
-      </div>
-      <div class="chain">
-        <div class="step">
-          <div class="step-num">Крок 1 · Основи</div>
-          <h3>Сюжет і образи</h3>
-          <p>Дитина знайомиться з поняттями через історії без залякування й сухих лекцій.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">Крок 2 · Практика</div>
-          <h3>Спецкнига А та тренажер</h3>
-          <p>Відпрацювання застережень, заяв, «рентгену» формулювань і спокійних дій.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">Крок 3 · Гроші й облік</div>
-          <h3>Том 3 · Фінансова карта</h3>
-          <p>Баланс, каса, відсотки, інфляція та 7 зупинок із Сейф-кодом прогресу.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">Крок 4 · Розвиток</div>
-          <h3>Зошити та Том 4</h3>
-          <p>Серія поступово розширюється новими робочими зошитами й кейсами для старших.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="roles">
-      <div class="sec-head">
-        <div>
-          <h2>Окремі сценарії для кожного учасника</h2>
-          <p>Інтерфейси розведені так, щоб дитина не відволікалася на службові меню, а дорослі мали потрібну глибину.</p>
-        </div>
-      </div>
-      <div class="roles-grid">
-        <div class="role-box">
-          <h3>Для дітей та учнів</h3>
-          <p>Інтерактивні квести, візуальні теми під вік, тренування уважності та впевнених відповідей.</p>
-          <a class="btn btn-gold" href="specknyha/">Відкрити простір учня</a>
-        </div>
-        <div class="role-box gold-border">
-          <h3>Для батьків</h3>
-          <p>Карта розуміння без оцінок, підказки для розмов за чаєм та приватний «Рентген договору».</p>
-          <a class="btn" href="specknyha/batky.html">Відкрити кабінет батьків</a>
-        </div>
-        <div class="role-box">
-          <h3>Для вчителів</h3>
-          <p>Пульт уроку, класи й закладки без черг до дошки, друк карток, річний план і дошка для проєктора.</p>
-          <a class="btn" href="specknyha/vchytel.html">Відкрити кабінет вчителя</a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
     <div class="wrap foot-inner">
-      <div><strong>Золотий Сувій</strong> · Навігатор серії книг, зошитів і тренажерів</div>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="tom3/">Том 3</a>
-        <a href="specknyha/">Спецкнига А</a>
-        <a href="specknyha/batky.html">Батькам</a>
-        <a href="specknyha/vchytel.html">Вчителям</a>
-      </div>
+      <div><strong>Золотий Сувій · ДАРІКСАНВІКІ</strong> · Освітньо-правова та фінансова серія</div>
+      <div><a href="https://instagram.com/zolotyjsuvij" target="_blank" rel="noopener">Instagram: @zolotyjsuvij</a></div>
     </div>
   </footer>
 
-  <script>
-    const ITEMS = [
-      {
-        title: "Спецкнига А · «Це ти чи не ти?»",
-        type: "Книга + Тренажер",
-        status: "live",
-        statusLabel: "Доступно",
-        ageLabel: "6–9 · 10–14 · 15+ років",
-        ages: ["kids", "teen", "senior"],
-        roles: ["child", "parent", "teacher"],
-        bullets: [
-          "Вчить розрізняти роль, документ і власну позицію.",
-          "Дає готові формули застережень та «Рентген договору».",
-          "Включає кабінети для батьків і вчителів."
-        ],
-        href: "specknyha/",
-        cta: "Перейти до тренажера →"
-      },
-      {
-        title: "Том 3 · «Хроніки Золотого Сувою»",
-        type: "Книга + Карта 7 зупинок",
-        status: "live",
-        statusLabel: "Доступно",
-        ageLabel: "8–14 років",
-        ages: ["kids", "teen"],
-        roles: ["child", "parent"],
-        bullets: [
-          "7 інтерактивних зупинок: баланс, каса, відсотки, інфляція.",
-          "Збереження прогресу через Сейф-код без реєстрації."
-        ],
-        href: "tom3/",
-        cta: "Відкрити карту Тому 3 →"
-      },
-      {
-        title: "Робочі зошити серії (лінійка А / Б)",
-        type: "Друкований комплект",
-        status: "soon",
-        statusLabel: "Готується",
-        ageLabel: "6–15+ років",
-        ages: ["kids", "teen", "senior"],
-        roles: ["child", "parent", "teacher"],
-        bullets: [
-          "Практичні шаблони заяв, чеклісти доказів і картки для класу.",
-          "Підійдуть для домашньої практики та уроків без гаджетів."
-        ],
-        href: "",
-        cta: "Анонс у серії"
-      },
-      {
-        title: "Том 4 · Поглиблені кейси та довіра",
-        type: "Наступний том",
-        status: "soon",
-        statusLabel: "У планах",
-        ageLabel: "14–16+ і дорослі",
-        ages: ["senior"],
-        roles: ["parent", "teacher"],
-        bullets: [
-          "Складніші життєві сценарії представництва та відповідальності.",
-          "Автоматично підключиться до цього навігатора після релізу."
-        ],
-        href: "",
-        cta: "Незабаром"
-      }
-    ];
+  <!-- Teaser Modal -->
+  <div class="modal-bg" id="teaserModal" onclick="if(event.target===this) closeTeaser()">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+        <span class="tag" id="mBookTag">Пробна задача-тизер</span>
+        <button type="button" class="chip-btn" onclick="closeTeaser()">✕</button>
+      </div>
+      <h3 id="mTitle"></h3>
+      <p id="mStory" style="font-size:14px;margin:0 0 12px;"></p>
+      <div id="mOpts"></div>
+      <div id="mFb" class="modal-fb"></div>
+    </div>
+  </div>
 
+  <script src="catalog.js"></script>
+  <script>
     let activeAge = "all";
-    let activeRole = "all";
+    let activeType = "all";
 
     function renderCatalog() {
+      const items = window.ZS_CATALOG || [];
       const grid = document.getElementById("catalogGrid");
-      grid.innerHTML = ITEMS.map(item => {
-        const matchAge = activeAge === "all" || item.ages.includes(activeAge);
-        const matchRole = activeRole === "all" || item.roles.includes(activeRole);
-        const dimmed = !(matchAge && matchRole) ? "dimmed" : "";
-        const footAction = item.href
-          ? `<a class="link-action" href="${item.href}">${item.cta}</a>`
-          : `<span class="muted-note">${item.cta}</span>`;
+      grid.innerHTML = items.map(item => {
+        const matchAge = activeAge === "all" || (item.ageGroups && item.ageGroups.includes(activeAge));
+        const matchType = activeType === "all" || item.type === activeType;
+        const hide = !(matchAge && matchType) ? "hidden-card" : "";
+        const typeLabel = item.type === "workbook" ? "Робочі зошити" : "Книга";
+        const hasTeaser = item.teasers && item.teasers.length > 0;
+
         return `
-          <article class="item-card ${dimmed}">
+          <article class="item-card ${hide}">
             <div>
               <div class="card-top">
-                <span class="tag">${item.type}</span>
-                <span class="status ${item.status}">${item.statusLabel}</span>
+                <span class="tag">${typeLabel}</span>
+                <span class="status ${item.status === "available" ? "available" : "soon"}">${item.statusLabel}</span>
               </div>
               <h3>${item.title}</h3>
-              <div class="meta-line">Вік: ${item.ageLabel}</div>
-              <ul class="benefits">
-                ${item.bullets.map(b => `<li>${b}</li>`).join("")}
+              <div class="meta-line">${item.subtitle}</div>
+              <p class="benefit-txt">${item.benefit}</p>
+              <ul class="kit-list">
+                ${(item.kit || []).map(k => `<li>${k}</li>`).join("")}
               </ul>
             </div>
             <div class="card-foot">
-              <span class="muted-note">${matchAge && matchRole ? "Підходить під фільтр" : "Інший сегмент"}</span>
-              ${footAction}
+              ${hasTeaser ? `<button type="button" class="chip-btn" onclick="openTeaser('${item.id}')">🎯 Пробна задача</button>` : `<span></span>`}
+              <a class="link-action" href="${item.buyUrl || '#'}" target="_blank" rel="noopener">Дізнатися / Замовити →</a>
             </div>
           </article>
         `;
@@ -692,14 +338,47 @@
       });
     });
 
-    document.querySelectorAll("#roleFilters .chip-btn").forEach(btn => {
+    document.querySelectorAll("#typeFilters .chip-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#roleFilters .chip-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll("#typeFilters .chip-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        activeRole = btn.dataset.role;
+        activeType = btn.dataset.type;
         renderCatalog();
       });
     });
+
+    function openTeaser(itemId) {
+      const item = (window.ZS_CATALOG || []).find(x => x.id === itemId);
+      if (!item || !item.teasers || !item.teasers.length) return;
+      const t = item.teasers[0];
+      document.getElementById("mBookTag").textContent = item.title;
+      document.getElementById("mTitle").textContent = t.title;
+      document.getElementById("mStory").textContent = t.story;
+      const fb = document.getElementById("mFb");
+      fb.style.display = "none";
+      const optsEl = document.getElementById("mOpts");
+      optsEl.innerHTML = t.options.map((opt, idx) =>
+        `<button type="button" class="modal-opt" onclick="pickTeaser(${idx}, ${t.correct}, this)">${opt}</button>`
+      ).join("");
+      optsEl.dataset.explain = t.explain;
+      document.getElementById("teaserModal").classList.add("open");
+    }
+
+    function pickTeaser(idx, correct, btn) {
+      const optsEl = document.getElementById("mOpts");
+      optsEl.querySelectorAll(".modal-opt").forEach((b, i) => {
+        b.disabled = true;
+        if (i === correct) b.classList.add("ok");
+      });
+      if (idx !== correct) btn.classList.add("err");
+      const fb = document.getElementById("mFb");
+      fb.style.display = "block";
+      fb.style.background = idx === correct ? "#E3F4EB" : "#FDF1DC";
+      fb.style.color = idx === correct ? "#1E6B47" : "#7C5112";
+      fb.innerHTML = `<strong>${idx === correct ? "✓ Точно!" : "💡 Пояснення:"}</strong> ${optsEl.dataset.explain}`;
+    }
+
+    function closeTeaser() { document.getElementById("teaserModal").classList.remove("open"); }
 
     function checkDemo(choice, el) {
       document.querySelectorAll(".try-actions .chip-btn").forEach(b => b.classList.remove("active"));
@@ -709,7 +388,7 @@
       if (choice === "ok") {
         box.style.background = "#EEF6F1";
         box.style.borderLeftColor = "#1E6B47";
-        box.innerHTML = "<strong>Точно.</strong> Спочатку фіксують межі згоди й вимагають письмові умови — саме так працюють тренажери серії.";
+        box.innerHTML = "<strong>Точно.</strong> Спочатку фіксують межі згоди й вимагають письмові умови — саме так працюють книги й тренажери серії.";
       } else {
         box.style.background = "#FDF1DC";
         box.style.borderLeftColor = "#9E6B1E";
