@@ -576,7 +576,7 @@
   <footer>
     <strong>Сімейна освітньо-правова серія «Золотий Сувій» · Авторська методика © ДАРІКСАНВІКІ, 2027</strong><br>
     Видання мають освітньо-пізнавальний характер і не замінюють індивідуальної консультації адвоката чи юриста. Кожна книга працює самодостатньо на папері.
-    <nav class="house-corridor no-print" aria-label="Коридори будинку Золотого Сувою"><span class="cur-door">📚 Вітрина (13 книг + 8 зошитів)</span><span class="sep">·</span><a href="https://zolotyjsuvij.github.io/demo/">🎭 Демо для батьків</a><span class="sep">·</span><a href="https://zolotyjsuvij.github.io/lab/">🧪 Лабораторія рішень</a><span class="sep">·</span><a href="https://zolotyjsuvij.github.io/vchytel/">🎓 Закладка для вчителя</a></nav>
+    <nav class="house-corridor no-print" aria-label="Коридори будинку Золотого Сувою"><span class="cur-door">📚 Вітрина (13 книг + 8 зошитів)</span><span class="sep">·</span><a href="https://zolotyjsuvij.github.io/demo/">🎭 Демо для батьків</a><span class="sep">·</span><a href="https://zolotyjsuvij.github.io/lab/">🧪 Лабораторія рішень</a><span class="sep">·</span><a href="https://zolotyjsuvij.github.io/vchytel/">🎓 Закладка для вчителя</a><span class="sep">·</span><a href="https://zolotyjsuvij.github.io/kroky/">🏛️ Дрібні кроки (14+)</a></nav>
   </footer>
 
   <button type="button" id="toTopBtn" class="to-top-btn no-print" onclick="scrollToTopSmooth()" aria-label="Повернутися вгору" title="Повернутися вгору">↑</button>
@@ -649,6 +649,7 @@
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <button type="button" class="btn sm" onclick="jumpFilter('${st.filter}')">Показати книги цього віку ↓</button>
             <a class="btn sm bronze" href="https://zolotyjsuvij.github.io/demo/" target="_blank" rel="noopener">Відкрити Демо-місток →</a>
+            ${idx >= 3 ? '<a class="btn sm light" href="https://zolotyjsuvij.github.io/kroky/" target="_blank" rel="noopener">🏛️ Практикум «Дрібні кроки» (14+) →</a>' : ''}
           </div>
         </div>
       `;
