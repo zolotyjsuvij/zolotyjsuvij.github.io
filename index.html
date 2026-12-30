@@ -3,21 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Сімейна освітньо-правова серія «Золотий Сувій» (© ДАРІКСАНВІКІ): 13 ілюстрованих книг та 8 робочих зошитів для дітей 3,5–16+ років і дорослих. Чесні угоди, математика грошей, спокій у документах." />
-  <title>Сімейна освітньо-правова серія «Золотий Сувій» · Вітрина-навігатор</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Золотий Сувій · Лабораторія Життєвих Рішень (Бонусний міжтомний рівень)</title>
   <style>
     :root {
       --emerald: #1E4D3B;
       --emerald-dark: #133528;
       --bronze: #9E6B1E;
       --gold: #C99A4B;
-      --gold-soft: #F4E7C8;
+      --gold-soft: #F5E8C8;
       --parchment: #FDF8EC;
       --mint: #F2F7F4;
+      --blue-bg: #EDF4F9;
+      --blue-border: #3B6E8C;
       --white: #FFFFFF;
       --ink: #1F2622;
       --muted: #56635C;
       --ok-bg: #E7F5ED; --ok-border: #2C7A4E; --ok-text: #164C2E;
+      --warn-bg: #FEF6E3; --warn-border: #C99A4B; --warn-text: #7A4E10;
       --err-bg: #FDECEC; --err-border: #C53030; --err-text: #861C1C;
       --radius: 15px;
       --shadow: 0 7px 22px rgba(30, 77, 59, 0.08);
@@ -25,319 +28,612 @@
     * { box-sizing: border-box; }
     body {
       margin: 0; font-family: Georgia, "Times New Roman", serif;
-      background: var(--parchment); color: var(--ink); line-height: 1.6;
+      background: var(--parchment); color: var(--ink); line-height: 1.64;
     }
+    .topbar {
+      background: var(--emerald-dark); color: var(--parchment);
+      padding: 10px 16px; border-bottom: 2px solid var(--gold);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      position: sticky; top: 0; z-index: 45;
+    }
+    .top-link {
+      color: #F4D89B; text-decoration: none; font-weight: 700; font-size: 0.85rem;
+      border: 1px solid rgba(201,154,75,0.55); padding: 5px 11px; border-radius: 8px;
+    }
+    .top-link:hover { background: rgba(201,154,75,0.2); }
 
-    /* HERO */
     .hero {
-      background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 60%, #266049 100%);
-      color: var(--parchment); padding: 36px 18px 30px; text-align: center;
+      background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 60%, #26604A 100%);
+      color: var(--parchment); padding: 30px 16px 24px; text-align: center;
       border-bottom: 4px solid var(--gold);
     }
-    .hero-badge {
-      display: inline-block; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
-      color: #F4D89B; border: 1px solid rgba(201,154,75,0.6); padding: 4px 14px; border-radius: 999px; margin-bottom: 12px;
+    .hero-tag {
+      display: inline-block; font-size: 0.76rem; letter-spacing: 0.13em; text-transform: uppercase;
+      color: #F4D89B; border: 1px solid rgba(201,154,75,0.55); padding: 3px 12px; border-radius: 999px; margin-bottom: 10px;
     }
-    .hero h1 { margin: 0 0 10px; font-size: clamp(1.6rem, 4vw, 2.35rem); color: #FFFDF7; line-height: 1.22; }
-    .hero p { margin: 0 auto 18px; max-width: 780px; font-size: 1rem; color: #DFEFE7; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(1.48rem, 3.8vw, 2.08rem); color: #FFFDF7; }
+    .hero p { margin: 0 auto; max-width: 780px; font-size: 0.96rem; color: #DCECE4; }
 
-    .hero-stats {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 18px;
-    }
-    .stat-chip {
-      background: rgba(255,255,255,0.1); border: 1px solid rgba(201,154,75,0.45);
-      border-radius: 999px; padding: 5px 14px; font-size: 0.84rem; color: #F7E8C7;
-    }
-    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .container { max-width: 1020px; margin: 20px auto 56px; padding: 0 14px; }
 
-    /* BUTTONS */
+    .card {
+      background: var(--white); border: 1.5px solid var(--gold); border-radius: var(--radius);
+      padding: 20px 22px; margin-bottom: 18px; box-shadow: var(--shadow);
+    }
+    .card.warm { background: #FFFBF0; }
+    .card.mint { background: var(--mint); }
+    .card h2 { margin: 0 0 8px; color: var(--emerald); font-size: 1.28rem; }
+    .card h3 { margin: 0 0 8px; color: var(--emerald); font-size: 1.07rem; }
+
+    .pill {
+      display: inline-block; background: var(--mint); color: var(--emerald);
+      border: 1px solid var(--gold); border-radius: 999px; padding: 3px 11px;
+      font-size: 0.75rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .pill.bronze { background: var(--warn-bg); color: var(--bronze); }
+    .pill.dark { background: var(--emerald); color: var(--parchment); border-color: var(--emerald); }
+
+    /* BACKPACK SHELF */
+    .backpack-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; margin-top: 10px;
+    }
+    .bp-item {
+      display: flex; align-items: flex-start; gap: 8px; padding: 9px 11px;
+      background: var(--parchment); border: 1.5px solid #D9C69D; border-radius: 10px;
+      cursor: pointer; font-size: 0.84rem; transition: all 0.15s;
+    }
+    .bp-item.owned { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 700; }
+
+    /* TWO AGE SPACES SWITCHER */
+    .space-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .space-btn {
+      font-family: Georgia, serif; padding: 13px 12px; border-radius: 13px;
+      border: 1.5px solid var(--gold); background: var(--white); color: var(--emerald);
+      font-weight: 700; font-size: 0.92rem; cursor: pointer; text-align: center; transition: all 0.16s;
+    }
+    .space-btn small { display: block; font-weight: 400; font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
+    .space-btn.active { background: var(--emerald); color: var(--parchment); border-color: var(--emerald); }
+    .space-btn.active small { color: #D7EAE0; }
+
+    /* CASE NAVIGATION */
+    .case-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .c-pill {
+      font-family: Georgia, serif; padding: 7px 12px; border-radius: 999px;
+      border: 1.5px solid var(--gold); background: var(--white); color: var(--emerald);
+      font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .c-pill.done { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .c-pill.active { background: var(--bronze); color: var(--white); border-color: var(--bronze); }
+
+    .pillar-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+    .ptag {
+      font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: var(--parchment); border: 1px solid var(--gold); color: var(--bronze);
+    }
+    .ptag.gold-owned { background: #FFF4CE; border-color: #B8860B; color: #6E4C00; }
+
+    .quote-box {
+      background: var(--parchment); border-left: 4px solid var(--gold);
+      padding: 13px 16px; border-radius: 0 10px 10px 0; margin: 12px 0; font-size: 0.94rem;
+    }
+
+    /* FACTOR CHECKLIST */
+    .factor-list { display: grid; gap: 9px; margin: 12px 0 14px; }
+    .factor-row {
+      display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px;
+      background: var(--parchment); border: 1.5px solid #D9C69D; border-radius: 10px;
+      cursor: pointer; font-size: 0.91rem; transition: all 0.15s;
+    }
+    .factor-row:hover { border-color: var(--emerald); background: var(--mint); }
+    .factor-row.res-hit { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .factor-row.res-miss { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .factor-row.res-trap { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+
+    .f-meta { display: block; font-size: 0.8rem; margin-top: 4px; opacity: 0.92; }
+
     .btn {
       font-family: Georgia, serif; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px 18px; border-radius: 10px; border: 1.5px solid var(--gold);
+      padding: 10px 16px; border-radius: 10px; border: 1.5px solid var(--gold);
       background: var(--emerald); color: var(--parchment); font-weight: 700; font-size: 0.9rem;
-      text-decoration: none; cursor: pointer; transition: all 0.16s ease;
+      cursor: pointer; text-decoration: none; transition: all 0.16s;
     }
-    .btn:hover { background: var(--emerald-dark); transform: translateY(-1px); }
+    .btn:hover { background: var(--emerald-dark); }
     .btn.bronze { background: var(--bronze); color: var(--white); }
-    .btn.bronze:hover { background: #815515; }
-    .btn.light { background: var(--parchment); color: var(--emerald); }
-    .btn.light:hover { background: var(--gold-soft); }
-    .btn.sm { padding: 8px 13px; font-size: 0.83rem; }
+    .btn.outline { background: var(--parchment); color: var(--emerald); }
+    .btn.sm { padding: 7px 12px; font-size: 0.82rem; }
 
-    /* CONTAINER & FILTERS */
-    .container { max-width: 1120px; margin: 24px auto 56px; padding: 0 16px; }
+    .feedback { display: none; margin-top: 13px; padding: 14px 16px; border-radius: 11px; font-size: 0.92rem; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok-text); border: 1.5px solid var(--ok-border); }
+    .feedback.warn { background: var(--warn-bg); color: var(--warn-text); border: 1.5px solid var(--warn-border); }
 
-    .filter-panel {
-      background: var(--white); border: 1.5px solid var(--gold); border-radius: var(--radius);
-      padding: 16px 18px; margin-bottom: 22px; box-shadow: var(--shadow);
+    /* HORIZON MAP */
+    .horizon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 12px; }
+    .h-card {
+      background: var(--parchment); border: 1.5px solid var(--gold); border-radius: 11px;
+      padding: 12px; text-align: center; font-size: 0.85rem;
     }
-    .filter-head {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;
+    .h-card strong { display: block; color: var(--emerald); margin-bottom: 4px; }
+    .h-bar { height: 7px; background: #E3D6B8; border-radius: 999px; overflow: hidden; margin: 7px 0; }
+    .h-fill { height: 100%; background: var(--emerald); transition: width 0.4s; }
+
+    /* QUIET BOX */
+    details.quiet-box {
+      background: #FFFDF8; border: 1.5px solid #DFCFA9; border-radius: var(--radius);
+      padding: 14px 18px; margin-top: 24px;
     }
-    .filter-head h2 { margin: 0; color: var(--emerald); font-size: 1.15rem; }
-    .search-box {
-      font-family: Georgia, serif; padding: 8px 12px; border: 1.5px solid #CBB88F;
-      border-radius: 10px; background: var(--parchment); font-size: 0.9rem; min-width: 220px; flex: 0 1 280px;
+    details.quiet-box summary {
+      cursor: pointer; font-weight: 700; color: var(--emerald); font-size: 0.94rem;
+      list-style: none; display: flex; align-items: center; justify-content: space-between;
     }
-    .age-filters { display: flex; flex-wrap: wrap; gap: 8px; }
-    .f-btn {
-      font-family: Georgia, serif; padding: 8px 14px; border-radius: 999px;
+    details.quiet-box summary::-webkit-details-marker { display: none; }
+    .topic-bar { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+    .topic-btn {
+      font-family: Georgia, serif; font-size: 0.82rem; padding: 6px 12px; border-radius: 999px;
       border: 1.5px solid var(--gold); background: var(--parchment); color: var(--emerald);
-      font-weight: 700; font-size: 0.84rem; cursor: pointer; transition: all 0.16s ease;
+      cursor: pointer; font-weight: 700;
     }
-    .f-btn:hover { background: var(--mint); }
-    .f-btn.active { background: var(--emerald); color: var(--parchment); border-color: var(--emerald); }
-
-    /* CATALOG GRID */
-    .catalog-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px;
+    .topic-btn.active { background: var(--emerald); color: var(--parchment); border-color: var(--emerald); }
+    .field { display: flex; flex-direction: column; gap: 5px; margin: 10px 0; }
+    .field label { font-size: 0.84rem; font-weight: 700; color: var(--emerald); }
+    .field input, .field textarea {
+      font-family: Georgia, serif; padding: 9px 11px; border: 1.5px solid #CBB88F;
+      border-radius: 9px; background: var(--parchment); font-size: 0.9rem;
     }
-    .item-card {
-      background: var(--white); border: 1.5px solid var(--gold); border-radius: var(--radius);
-      padding: 18px 20px; box-shadow: var(--shadow);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-      transition: transform 0.18s ease;
-    }
-    .item-card:hover { transform: translateY(-2px); }
-    .item-card.workbook { background: var(--mint); border-style: dashed; }
-
-    .card-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; align-items: center; }
-    .tag-series {
-      font-size: 0.74rem; font-weight: 700; color: var(--bronze);
-      background: #FEF6E3; border: 1px solid var(--gold); padding: 2px 10px; border-radius: 999px;
-    }
-    .tag-age {
-      font-size: 0.74rem; font-weight: 700; color: var(--emerald);
-      background: var(--mint); border: 1px solid #B7D3C5; padding: 2px 10px; border-radius: 999px;
-    }
-    .item-card h3 { margin: 8px 0 4px; color: var(--emerald); font-size: 1.12rem; line-height: 1.3; }
-    .item-sub { margin: 0 0 8px; font-size: 0.86rem; color: var(--bronze); font-style: italic; }
-    .item-desc { margin: 0 0 10px; font-size: 0.9rem; color: var(--ink); }
-    .item-meta { font-size: 0.79rem; color: var(--muted); margin-bottom: 8px; }
-    .hl-list { list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 6px; }
-    .hl-list li {
-      font-size: 0.77rem; background: var(--parchment); border: 1px solid #DFCFA9;
-      padding: 3px 9px; border-radius: 8px; color: var(--emerald-dark);
-    }
-    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; border-top: 1px solid #EADDC2; }
-
-    /* MODAL TEASER */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 38, 29, 0.72);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: var(--white); border: 2px solid var(--gold); border-radius: 16px;
-      max-width: 580px; width: 100%; padding: 22px; box-shadow: 0 16px 44px rgba(0,0,0,0.28);
-      max-height: 90vh; overflow-y: auto;
-    }
-    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
-    .modal-head h3 { margin: 0; color: var(--emerald); font-size: 1.15rem; }
-    .close-x {
-      background: var(--parchment); border: 1px solid var(--gold); border-radius: 8px;
-      font-size: 1rem; padding: 4px 10px; cursor: pointer; color: var(--emerald); font-weight: 700;
-    }
-    .t-opt {
-      display: block; width: 100%; text-align: left; font-family: Georgia, serif;
-      padding: 11px 13px; margin: 8px 0; border-radius: 10px; border: 1.5px solid #D4C198;
-      background: var(--parchment); color: var(--ink); font-size: 0.92rem; cursor: pointer;
-    }
-    .t-opt:hover:not(:disabled) { background: var(--mint); border-color: var(--emerald); }
-    .t-opt.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 700; }
-    .t-opt.err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
-    .t-fb { margin-top: 10px; padding: 12px 14px; border-radius: 10px; font-size: 0.9rem; display: none; }
-    .t-fb.show { display: block; }
-    .t-fb.ok { background: var(--ok-bg); color: var(--ok-text); border: 1.5px solid var(--ok-border); }
-    .t-fb.err { background: var(--err-bg); color: var(--err-text); border: 1.5px solid var(--err-border); }
-
-    /* PHILOSOPHY BAND */
-    .pillars {
-      margin-top: 28px; background: var(--white); border: 1.5px solid var(--gold);
-      border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow);
-    }
-    .pillars h2 { margin: 0 0 10px; color: var(--emerald); font-size: 1.25rem; }
-    .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-    .pillar-box { background: var(--parchment); border: 1px solid #DFCFA9; border-radius: 11px; padding: 13px; }
-    .pillar-box strong { display: block; color: var(--emerald); margin-bottom: 4px; }
 
     footer {
-      text-align: center; padding: 22px 16px 36px; font-size: 0.84rem; color: var(--muted);
-      border-top: 1px solid #DFD2B5; max-width: 1120px; margin: 0 auto;
+      text-align: center; padding: 20px 14px 36px; font-size: 0.82rem; color: var(--muted);
+      border-top: 1px solid #DFD2B5; max-width: 1020px; margin: 0 auto;
     }
+    @media (max-width: 640px) { .card { padding: 16px; } }
   </style>
 </head>
 <body>
+  <div class="topbar">
+    <a class="top-link" href="../index.html">← На головну вітрину «Золотого Сувою»</a>
+    <span style="font-size:0.83rem; color:#DCECE4;">Досліджено викликів: <strong id="totalDone" style="color:#F4D89B;">0</strong> / 10</span>
+  </div>
 
   <header class="hero">
-    <div class="hero-badge">Авторська освітньо-правова методика · © ДАРІКСАНВІКІ, 2026</div>
-    <h1>Сімейна серія «Золотий Сувій»</h1>
-    <p>Єдина екосистема дорослішання від 3,5 до 99 років: казки, вірші, детективні розслідування й підліткові практикуми, які вчать спокою, чесних угод, математики грошей та гідного захисту власних кордонів.</p>
-    <div class="hero-stats">
-      <span class="stat-chip">📚 13 готових книг (Томи 1–4 · Д1–Д7 · Спецкнига А)</span>
-      <span class="stat-chip">📝 8 робочих зошитів</span>
-      <span class="stat-chip">🛡️ Подвійне дно: Дитина + Дорослий</span>
-    </div>
-    <div class="hero-cta">
-      <a class="btn bronze" href="https://suvij-demo.github.io/" target="_blank" rel="noopener">🎮 Відкрити безкоштовне демо</a>
-      <a class="btn light" href="https://www.instagram.com/ksunjka3/" target="_blank" rel="noopener">📩 Замовити / дізнатися про наклад</a>
-    </div>
+    <div class="hero-tag">Бонусний міжтомний рівень усієї екосистеми · Без оцінок та іспитів</div>
+    <h1>🧪 Лабораторія Життєвих Рішень</h1>
+    <p>У реальному світі угоди, математика грошей, довіра й документи завжди переплітаються. Навіть якщо ти прочитав(ла) лише одну книгу — твій ключ уже світиться золотим, а поруч видно нові горизонти!</p>
   </header>
 
   <main class="container">
-    <section class="filter-panel">
-      <div class="filter-head">
-        <h2>Обери вік читача або формат (<span id="shownCount">21</span> позицій)</h2>
-        <input id="searchInput" class="search-box" type="search" placeholder="Пошук за темою чи назвою..." oninput="renderCatalog()" />
-      </div>
-      <div class="age-filters" role="tablist" aria-label="Фільтр за віком">
-        <button class="f-btn active" onclick="setFilter('all', this)">Усі (21)</button>
-        <button class="f-btn" onclick="setFilter('3_5', this)">🌱 3,5–5 років</button>
-        <button class="f-btn" onclick="setFilter('6_10', this)">📖 6–10 років</button>
-        <button class="f-btn" onclick="setFilter('10_13', this)">🧭 10–13 років</button>
-        <button class="f-btn" onclick="setFilter('14_16', this)">⚡ 14–16 років</button>
-        <button class="f-btn" onclick="setFilter('17_plus', this)">🏛️ 17+ і дорослі</button>
-        <button class="f-btn" onclick="setFilter('workbooks', this)">📝 Робочі зошити (8)</button>
+
+    <!-- BACKPACK OF READ BOOKS -->
+    <section class="card warm">
+      <span class="pill bronze">Твоя полиця · Працює навіть із 1 прочитаною книгою</span>
+      <h2>🎒 Що вже є у твоєму рюкзаку? (познач, що читав(ла))</h2>
+      <p style="margin:0 0 8px; font-size:0.9rem;">Твої прочитані опори підсвітяться золотим усередині викликів — а інші покажуть, що ще можна відкрити у серії.</p>
+      <div class="backpack-grid" id="backpackGrid">
+        <label class="bp-item"><input type="checkbox" value="T1" onchange="syncBackpack()" /><span><strong>Том 1</strong><br>Слово, підпис, сума прописом</span></label>
+        <label class="bp-item"><input type="checkbox" value="T2" onchange="syncBackpack()" /><span><strong>Том 2 / Д1–Д7</strong><br>Чесні угоди, спори й суд</span></label>
+        <label class="bp-item"><input type="checkbox" value="T3" onchange="syncBackpack()" /><span><strong>Том 3</strong><br>Математика грошей і баланс</span></label>
+        <label class="bp-item"><input type="checkbox" value="T4" onchange="syncBackpack()" /><span><strong>Том 4</strong><br>Довіра, довіреність, каса</span></label>
+        <label class="bp-item"><input type="checkbox" value="SA" onchange="syncBackpack()" /><span><strong>Спецкнига А</strong><br>«Запис ≠ ти сам», перо й КЕП</span></label>
       </div>
     </section>
 
-    <section id="catalogGrid" class="catalog-grid" aria-live="polite"></section>
+    <!-- TWO AGE SPACES -->
+    <div class="space-tabs" role="tablist">
+      <button id="spBtn_family" class="space-btn active" onclick="openSpace('family', this)">
+        🌿 Простір 1 · Сімейна Експедиція (7–12 років)
+        <small>5 спільних життєвих загадок із мамою й татом</small>
+      </button>
+      <button id="spBtn_teen" class="space-btn" onclick="openSpace('teen', this)">
+        ⚡ Простір 2 · Лабораторія Стратега (13–16+ років)
+        <small>5 багатошарових кейсів дорослішання</small>
+      </button>
+    </div>
 
-    <section class="pillars">
-      <h2>Три опори серії «Золотий Сувій»</h2>
-      <div class="pillars-grid">
-        <div class="pillar-box">
-          <strong>1. Мої кордони і До-віра</strong>
-          Мої кордони закінчуються там, де починаються кордони іншого. Знання правил — це щит для гідності, а не пастка проти слабшого.
-        </div>
-        <div class="pillar-box">
-          <strong>2. Книга самодостатня на папері</strong>
-          Усі сюжети, ілюстрації, «Шукалки», словнички та опори для батьків працюють без смартфона. QR-тренажери — приємний інтерактивний бонус.
-        </div>
-        <div class="pillar-box">
-          <strong>3. Вчимося разом без страху</strong>
-          Дитина отримує життєву історію й простий алгоритм спокою, а дорослий поруч — чітку прикладну опору без сухих лекцій.
-        </div>
+    <!-- ACTIVE CASE WORKSPACE -->
+    <section class="card">
+      <div class="case-strip" id="caseStrip"></div>
+      <div id="caseHeader"></div>
+      <div id="caseStory" class="quote-box"></div>
+      <p style="font-weight:700; color:var(--emerald); margin-bottom:6px;">Познач усі фактори й робочі кроки, які справді захищають у цій ситуації (обережно — серед них є й 1–2 хибні пастки!):</p>
+      <div id="factorList" class="factor-list"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button class="btn bronze" onclick="checkCurrentCase()">🔍 Перевірити, скільки факторів я врахував(ла)</button>
+        <button class="btn sm outline" onclick="resetCurrentCase()">↺ Спробувати ще раз</button>
+        <button id="nextCaseBtn" class="btn sm" style="display:none;" onclick="goNextCase()">Наступний виклик →</button>
       </div>
+      <div id="caseResult" class="feedback"></div>
     </section>
+
+    <!-- PERSONAL HORIZON MAP -->
+    <section class="card mint">
+      <span class="pill dark">Це не оцінка — це карта твоїх горизонтів</span>
+      <h2>🗺️ Карта 5 опор твоєї родини</h2>
+      <p id="mapSummary" style="margin:0 0 8px; font-size:0.92rem;">Пройди хоча б один виклик вище — і на карті одразу з’явиться, які опори вже працюють на повну, а де ховаються нові ключі.</p>
+      <div class="horizon-grid" id="horizonGrid"></div>
+    </section>
+
+    <!-- QUIET UNOBTRUSIVE FEEDBACK BOX -->
+    <details class="quiet-box">
+      <summary>
+        <span>✉️ Тиха скринька для автора (відгук, запитання або ідея нового виклику)</span>
+        <span style="font-size:0.8rem; color:var(--muted); font-weight:400;">відкрити ↓</span>
+      </summary>
+      <p style="font-size:0.88rem; color:var(--muted); margin:10px 0;">Поділіться враженням після експедиції або підкажіть ситуацію, яку хотіли б побачити у наступних книгах і задачах серії.</p>
+      <div class="topic-bar">
+        <button type="button" class="topic-btn active" onclick="pickTopic('Враження від Лабораторії', this)">💬 Враження</button>
+        <button type="button" class="topic-btn" onclick="pickTopic('Ідея нового виклику', this)">💡 Ідея задачі</button>
+        <button type="button" class="topic-btn" onclick="pickTopic('Запитання про книги', this)">📚 Про книги</button>
+      </div>
+      <div class="field">
+        <label for="fbMsg">Ваша записка:</label>
+        <textarea id="fbMsg" rows="3" placeholder="Напишіть кількома словами..."></textarea>
+      </div>
+      <div class="field">
+        <label for="fbContact">Контакт для відповіді (Instagram / Telegram / пошта — необов’язково):</label>
+        <input id="fbContact" placeholder="Можна залишити порожнім" />
+      </div>
+      <button type="button" class="btn sm" onclick="sendQuietNote()">Надіслати записку</button>
+      <div id="fbStatus" class="feedback"></div>
+    </details>
   </main>
 
-  <!-- TEASER MODAL -->
-  <div id="teaserModal" class="modal-backdrop" onclick="if(event.target===this) closeTeaser()">
-    <div class="modal-box">
-      <div class="modal-head">
-        <div>
-          <span id="mSeries" class="tag-series"></span>
-          <h3 id="mTitle" style="margin-top:6px;"></h3>
-        </div>
-        <button class="close-x" onclick="closeTeaser()" aria-label="Закрити">✕</button>
-      </div>
-      <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">Унікальна пробна міні-задача (не повторює і не спойлерить сюжет самої книги):</p>
-      <p id="mQuestion" style="font-weight:700; color:var(--ink);"></p>
-      <div id="mOpts"></div>
-      <div id="mFeedback" class="t-fb"></div>
-      <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
-        <a id="mBuyBtn" class="btn sm bronze" href="https://www.instagram.com/ksunjka3/" target="_blank" rel="noopener">📩 Запитати про книгу</a>
-        <button class="btn sm light" onclick="closeTeaser()">Закрити</button>
-      </div>
-    </div>
-  </div>
-
   <footer>
-    <strong>Сімейна освітньо-правова серія «Золотий Сувій» · Авторська методика © ДАРІКСАНВІКІ, 2026</strong><br>
-    Видання мають освітньо-пізнавальний характер і не замінюють індивідуальної консультації адвоката чи юриста. QR-тренажери є бонусом: кожна книга працює повноцінно й без них.
+    <strong>Сімейна освітньо-правова серія «Золотий Сувій» · © ДАРІКСАНВІКІ, 2026</strong><br>
+    Лабораторія має освітньо-пізнавальний характер і не замінює консультації адвоката чи юриста. Увесь прогрес зберігається лише локально у вашому браузері.
   </footer>
 
-  <script src="catalog.js"></script>
   <script>
-    let currentFilter = "all";
+    // Вставте сюди URL вашого Google Apps Script (з файлу feedback_script.txt):
+    const FEEDBACK_URL = "";
+    const PAGE_NAME = "Лабораторія Життєвих Рішень (/lab/)";
 
-    function setFilter(f, btn) {
-      currentFilter = f;
-      document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      renderCatalog();
+    const PILLAR_NAMES = {
+      T1: { short: "Том 1", name: "Слово й підпис", book: "«Казки Золотого Сувою»" },
+      T2: { short: "Том 2 / Д1–Д7", name: "Чесні угоди й суд", book: "«Правила чесних угод» / «Вартові» / «Факти і строки»" },
+      T3: { short: "Том 3", name: "Математика грошей", book: "«Таємниця Залізних Терезів»" },
+      T4: { short: "Том 4", name: "Довіра й безпека", book: "«Код Скляного Сейфа» / «Таємниця Трьох Ключів» / «Перший щит»" },
+      SA: { short: "Спецкнига А", name: "Я і документи", book: "«Це ти чи не ти? 10 Золотих Ключів»" }
+    };
+
+    const CASES = {
+      family: [
+        {
+          id: "f1", short: "1. Шкільний ярмарок", title: "Шкільний ярмарок друзів на 3 дні",
+          pillars: ["T2", "T3", "T4"],
+          story: "Команда школярів зібрала спільну касу на настільну гру для ярмарку: 100 горішків дали батьки в борг, 80 — власні заощадження. Касир поклав спільні гроші у свою кишеню разом із власними, а майстриня запізнилася з фігурками на 3 години до відкриття. Хтось пропонує забрати її роботу задарма як «штраф».",
+          factors: [
+            { text: "Позичені 100 горішків — це зобов’язання, а не прибуток команди", valid: true, p: "T3", exp: "Терези Балансу (Том 3): каса ≠ прибуток!" },
+            { text: "Спільну касу ніколи не змішують із особистою кишенею касира", valid: true, p: "T4", exp: "Принцип окремої каси й довіри (Том 4): чужі та спільні кошти завжди обліковуються окремо." },
+            { text: "Забирати всю готову працю майстрині безкоштовно за 3 години — нечесна пастка («Синій олівець» + До-віра)", valid: true, p: "T2", exp: "Знання правил — щит, а не пастка (Том 2 / Д7)." },
+            { text: "Можна витратити всі 180 горішків одразу на цукерки — адже скринька повна!", valid: false, p: "T3", exp: "Пастка! 100 горішків треба повернути батькам — інакше команда опиниться в боргах." }
+          ]
+        },
+        {
+          id: "f2", short: "2. Самокат друга", title: "Самокат друга й зламана деталь",
+          pillars: ["T2", "T4", "T1"],
+          story: "Друг дав тобі покататися на самокаті до вечора без плати («позичка»). Інший хлопець на майданчику пропонує поміняти цей самокат на круті ролики. А вдома ти помітив, що гальмо трохи хитається.",
+          factors: [
+            { text: "Зберігач чи користувач не стає власником і НЕ має права міняти чи дарувати чужу річ", valid: true, p: "T4", exp: "Правило Скляного Сейфа (Том 4): чужою річчю не розпоряджаються без згоди власника." },
+            { text: "Позичка — тимчасове користування, річ треба повернути цілою у погоджений час", valid: true, p: "T2", exp: "Чарівні Терези (Том 2, Казка 2): чітка межа між подарунком і позичкою." },
+            { text: "Спершу 3 спокійні вдихи й чесна розмова з другом та дорослими про несправне гальмо", valid: true, p: "T1", exp: "Спокій і чесне слово бережуть і безпеку, і дружбу (Том 1)." },
+            { text: "Можна тихо помінятися на ролики — адже самокат зараз у твоїх руках!", valid: false, p: "T4", exp: "Пастка! Фактичне тримання в руках не дає права власності." }
+          ]
+        },
+        {
+          id: "f3", short: "3. Сірий конверт", title: "Сірий конверт із двома датами",
+          pillars: ["SA", "T2", "T1"],
+          story: "Додому прийшов рекомендований конверт із вимогою сплатити «штраф» за послугу, якою родина не користувалася. На самому аркуші дата 2 березня, а на поштовому штемпелі конверта — 14 березня. Батьки розгубилися: «Сховаємо в шухляду, само минеться!».",
+          factors: [
+            { text: "Запис на папері ≠ ти сам і не вирок назавжди, але мовчання система читає як згоду", valid: true, p: "SA", exp: "Філософія Спецкниги А: не ховаємося від паперу, а керуємо ним при світлі." },
+            { text: "Не можна викидати конверт — 15 днів рахуються від штемпеля 14 березня!", valid: true, p: "T2", exp: "Правило конверта (Д4): дата реального вручення дає повний строк на відповідь." },
+            { text: "Коротка письмова заява про «спір про право» зупиняє «Швидку касу-автомат»", valid: true, p: "T2", exp: "Стоп-кран «спір про право» (ст. 165, 170 ЦПК) переводить усе у чесну перевірку." },
+            { text: "Найкраще — сховати конверт на дно шухляди й нікому не показувати", valid: false, p: "T1", exp: "Пастка! Пісок у таймері сиплеться навіть під мискою." }
+          ]
+        },
+        {
+          id: "f4", short: "4. Знахідка й слово", title: "Знахідка в парку й обіцянка на слово",
+          pillars: ["T1", "T2", "SA"],
+          story: "У парку ви знайшли блискучий годинник і загублене кошеня. А ще майстер попросив дати наперед 4 горішки за ремонт велосипеда «просто так, без папірця — я ж слово дав!», а на папірці для іншої покупки написав цифрами «10», а словами — «п’ять».",
+          factors: [
+            { text: "Знайдений годинник — не нічийний скарб, а знахідка; про кошеня повідомляють негайно (до 3 днів)", valid: true, p: "T2", exp: "Три шухляди Єнота Семена (Том 2, Казка 6)." },
+            { text: "При розбіжності цифр і слів перевагу має сума, написана СЛОВАМИ («п’ять»)", valid: true, p: "T1", exp: "Золоте правило точності слова прописом (Том 1)." },
+            { text: "Для справжнього захисту передоплати потрібна письмова розписка саме зі словом «завдаток»", valid: true, p: "T2", exp: "Без письмового слова «завдаток» передоплата — звичайний аванс." },
+            { text: "Хто знайшов годинник у парку, того він і є назавжди", valid: false, p: "T2", exp: "Пастка! Чужа знайдена річ не стає твоєю автоматично." }
+          ]
+        },
+        {
+          id: "f5", short: "5. Гурток і бланк", title: "Велоклуб із «секретними правилами»",
+          pillars: ["T2", "SA", "T4"],
+          story: "На дверях велоклубу висить ціна «80 горішків на сезон». Але адміністратор дає бланк: «Я ПРОШУ приєднати мене до правил у закритій папці (пункт 99), претензій не маю» і вимагає залишити оригінал паспорта мами в заставу за велосипед.",
+          factors: [
+            { text: "Правила з «темної комори», які не дали прочитати ДО підпису, не витримують денного світла", valid: true, p: "T2", exp: "Світло на старті (Д1): жодних «Прошу приєднати» наосліп." },
+            { text: "Вилучати паспорт у заставу заборонено — діє принцип цільового використання документів", valid: true, p: "SA", exp: "10 Золотих Ключів (Спецкнига А): паспорт не є річчю для застави." },
+            { text: "Можна викреслити «претензій не маю» або подати власну чітку письмову заяву", valid: true, p: "SA", exp: "Принцип «Власного пера» (Спецкнига А): ти сам автор свого волевиявлення." },
+            { text: "Якщо дають 3 хвилини — треба підписати швидше, щоб не сваритися", valid: false, p: "T2", exp: "Пастка поспіху! Три вдихи завжди дешевші за необачний підпис." }
+          ]
+        }
+      ],
+
+      teen: [
+        {
+          id: "t1", short: "1. Фриланс + Каса", title: "Перший фриланс без ТЗ і касовий розрив",
+          pillars: ["T2", "T3", "SA"],
+          story: "16-річний дизайнер зробив логотип і верстку для кав’ярні за 6 000 грн без паперового договору (домовлялися в месенджері). Замовник написав «Супер, приймаю, скидай вихідники!», а отримавши файли, заявив: «Паперу й ТЗ не було — платити не буду!». Тим часом дизайнеру завтра треба сплатити 3 000 грн за підписку програм.",
+          factors: [
+            { text: "Авторське право на дизайн виникає автоматично з моменту створення — без оплати публікувати роботу не можна", valid: true, p: "T2", exp: "Д5 + ст. 433, 437 ЦКУ: авторство належить творцю навіть без паперового договору." },
+            { text: "Повний скриншот переписки з датою, URL і словом «приймаю» — електронний доказ + естопель (заборона перевзуватися)", valid: true, p: "T2", exp: "Ст. 100 ЦПК, ст. 3 ЦКУ (Д5): вчорашнє схвалення зв’язує сьогодні." },
+            { text: "Прибуток на папері без живих грошей перед завтрашнім платежем — це касовий розрив (на майбутнє: 5 рядків ТЗ + передоплата 30–50% + вихідники після оплати)", valid: true, p: "T3", exp: "Математика грошей (Том 3, Зошит Б2): резерв і передоплата рятують від касового розриву." },
+            { text: "Письмова вимога у вільній формі (підписана КЕП) сильніша за емоційні сварки в чаті", valid: true, p: "SA", exp: "«Власне перо» + КЕП (Спецкнига А): фіксація фактів, дати й строку 7 днів." },
+            { text: "Без паперового договору з мокрою печаткою підліток справді втратив усі права", valid: false, p: "T2", exp: "Пастка! Це класичний блеф недобросовісного замовника." }
+          ]
+        },
+        {
+          id: "t2", short: "2. Ноутбук «0%» + P2P", title: "Ноутбук у «0% розстрочку» й покупка в Instagram",
+          pillars: ["T2", "T3", "T1"],
+          story: "Підліток із батьками бере ноутбук за 36 000 грн під банером «0,01% на 18 міс.», але на 6-й сторінці схована щомісячна комісія 2,2% + страховка 4 200 грн. Паралельно в Instagram він хоче купити аксесуари за 2 500 грн, а продавець квапить: «Кидай за 10 хвилин на мою особисту картку!».",
+          factors: [
+            { text: "Реальна ціна «0,01%» на 6-й сторінці — понад 54 000 грн (+51%): перевіряй підсумкову суму прописом і реальну ставку!", valid: true, p: "T3", exp: "Том 3 (ефективна ставка) + Д2 (6-та сторінка розстрочки)." },
+            { text: "Сума прописом у фінальному графіку й відмова від нав’язаних комісій («Оплата частинами» 0 грн переплати)", valid: true, p: "T1", exp: "Тверда цифра прописом (Том 1 + Д2)." },
+            { text: "При добровільному переказі P2P на особисту картку продавця НЕ працює Chargeback Visa/Mastercard (120 днів)", valid: true, p: "T2", exp: "Критична межа Д1: платити через офіційний checkout сайту або післяплатою з оглядом." },
+            { text: "За нечіткі умови на банерах діє щит слабшої сторони (contra proferentem) і звільнення від судового збору", valid: true, p: "T2", exp: "Ч. 8 ст. 18, ч. 3 ст. 22 ЗУ № 1023-XII (Д1, Д7)." },
+            { text: "Якщо на 1-й сторінці написано 0,01%, то на 6-ту сторінку можна не дивитися", valid: false, p: "T2", exp: "Пастка! Договір працює як єдине ціле — 6-та сторінка змінює підсумок на 18+ тисяч." }
+          ]
+        },
+        {
+          id: "t3", short: "3. Оренда + Наказ", title: "Оренда квартири, «хижий пункт» і судовий наказ",
+          pillars: ["T2", "SA", "T4"],
+          story: "Студент орендував квартиру 2 роки без акта прийому-передачі. При виселенні власник не віддає завдаток 15 000 грн через дрібний пункт «орендар робить капремонт за все». А ще на стару адресу прийшов судовий наказ за чужі комунальні борги 4-річної давнини (конверт отримали вчора, але з картки вже списали частину коштів).",
+          factors: [
+            { text: "Зафіксувати поштовий конверт зі штемпелем вручення й за 15 днів подати заяву про скасування наказу («спір про право»)", valid: true, p: "T2", exp: "Д4 (п. 8 ч. 1 ст. 165, ст. 170–171 ЦПК): зупиняє «бот-конвеєр»." },
+            { text: "Після скасування наказу подати заяву про поворот виконання («Кнопка перемотки назад», 1 рік) і письмову заяву про 3-річну давність", valid: true, p: "T2", exp: "Ст. 444 ЦПК + ч. 3 ст. 267 ЦКУ (Д4, Д5)." },
+            { text: "«Правило синього олівця» (ст. 217 ЦКУ) дозволяє оскаржити один хижий пункт, не руйнуючи всю угоду", valid: true, p: "T2", exp: "Д7 + Спецкнига А: один несправедливий рядок не має влади над твоєю гідністю." },
+            { text: "Запис про чужий борг ≠ ти сам; фото при заїзді, свідки й переписка формують доказову базу, а мирова угода закриває спір дешевше за рік суду", valid: true, p: "SA", exp: "Спецкнига А + Д5–Д6 + Том 4 (зберігання доказів і «Конверт фактів»)." },
+            { text: "Краще заплатити колектору половину старого боргу 4-річної давнини, щоб відчепилися", valid: false, p: "T2", exp: "Пастка! Часткова оплата «зі страху» визнає чужий борг і перериває позовну давність." }
+          ]
+        },
+        {
+          id: "t4", short: "4. Кав’ярня друзів", title: "Спільна кав’ярня трьох друзів (17–19 років)",
+          pillars: ["T3", "T4", "T2"],
+          story: "Троє друзів вкладають по 50 000 грн у міні-кав’ярню: один щодня працює за стійкою, двоє лише вклали гроші. Через рік один партнер хоче вийти й забрати свої 50 000 грн готівкою просто з каси, хоча кав’ярня має борг 30 000 грн постачальникам і щомісячні витрати.",
+          factors: [
+            { text: "Потрібно на старті розділити ролі й оплату праці: робота за стійкою ≠ частка інвестора", valid: true, p: "T4", exp: "Том 4 (конфлікт інтересів і чіткі ролі учасників)." },
+            { text: "Каса бізнесу (юридичної особи / спільної справи) окрема від особистих кишень, а при виході враховуються борги (30 000 грн) — Активи мінус Зобов’язання!", valid: true, p: "T3", exp: "Том 3 (баланс А = З + К) + Том 4 (окрема каса)." },
+            { text: "Угода про вихід учасника з прозорою формулою оцінки частки й порядком медіації/мирової угоди", valid: true, p: "T2", exp: "Д2 (перевірювана формула) + Д6 (мирне закриття спору без руйнування справи)." },
+            { text: "Змішувати спільну виручку зі своєю карткою, «бо ми друзі 10 років і якось порахуємо потім»", valid: false, p: "T4", exp: "Пастка! Змішана каса руйнує і бізнес, і десятирічну дружбу." }
+          ]
+        },
+        {
+          id: "t5", short: "5. Дроп + Довіреність", title: "«Легкі 2 000 грн» у чаті й довіреність «без дати»",
+          pillars: ["T2", "T4", "T1", "SA"],
+          story: "Знайомий пише: «Прийми на свою картку 3 перекази й зніми готівку — тобі 2 000 грн! І ще підпиши довіреність на отримання посилок, але дату не став — впишемо потім, коли знадобиться!». А ще просить підписати порожній борговий бланк «про запас».",
+          factors: [
+            { text: "Антидроп-Щит: картка й КЕП — продовження паспорта; «оренда картки» веде до фінмоніторингу, позову за ст. 1212 ЦКУ і ст. 209 ККУ (з 16 р.)", valid: true, p: "T2", exp: "Д3 + Том 4 («Перший щит»): найнебезпечніша пастка для підлітків." },
+            { text: "Довіреність без дати вчинення — НІКЧЕМНА в силу закону (ч. 3 ст. 247 ЦКУ), а «допишемо дату потім» — прямий ризик шахрайства", valid: true, p: "T4", exp: "Том 4 (реквізити довіреності): дата видачі — абсолютний імператив!" },
+            { text: "Бланковий (порожній) підпис на борговому папері в Україні заборонений і смертельно небезпечний для підписанта", valid: true, p: "T1", exp: "Том 1 (сувора визначеність боргового документа та ст. 8 УВЗ / заборона ст. 10)." },
+            { text: "Негайне «Ні» без провини, збереження скриншота з датою й розмова з довіреним дорослим", valid: true, p: "SA", exp: "Спецкнига А + «Кнопка кому дзвоню» (Д7)." },
+            { text: "Якщо не давати PIN-код, а просто зняти готівку самому для друга — ніякої відповідальності не буде", valid: false, p: "T2", exp: "Пастка! У банківській виписці саме власник картки є отримувачем шахрайських коштів." }
+          ]
+        }
+      ]
+    };
+
+    let curSpace = "family";
+    let curIdx = 0;
+    let backpack = new Set();
+    let progress = {}; // { caseId: { hit, totalValid, byPillar: {T1:[h,t],...} } }
+    let currentTopic = "Враження від Лабораторії";
+
+    try {
+      const sb = JSON.parse(localStorage.getItem("zs_lab_bp") || "[]");
+      if (Array.isArray(sb)) backpack = new Set(sb);
+      const sp = JSON.parse(localStorage.getItem("zs_lab_prog") || "{}");
+      if (sp && typeof sp === "object") progress = sp;
+    } catch (e) {}
+
+    function initBackpackUI() {
+      document.querySelectorAll("#backpackGrid input[type=checkbox]").forEach(cb => {
+        cb.checked = backpack.has(cb.value);
+        cb.closest(".bp-item").classList.toggle("owned", cb.checked);
+      });
     }
 
-    function renderCatalog() {
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const grid = document.getElementById("catalogGrid");
-      const items = CATALOG_ITEMS.filter(it => {
-        const ageMatch = currentFilter === "all" || it.ages.includes(currentFilter);
-        if (!ageMatch) return false;
-        if (!q) return true;
-        const hay = (it.series + " " + it.title + " " + it.subtitle + " " + it.desc + " " + it.highlights.join(" ")).toLowerCase();
-        return hay.includes(q);
+    function syncBackpack() {
+      backpack.clear();
+      document.querySelectorAll("#backpackGrid input[type=checkbox]").forEach(cb => {
+        if (cb.checked) backpack.add(cb.value);
+        cb.closest(".bp-item").classList.toggle("owned", cb.checked);
+      });
+      try { localStorage.setItem("zs_lab_bp", JSON.stringify(Array.from(backpack))); } catch (e) {}
+      renderCase();
+      renderHorizonMap();
+    }
+
+    function openSpace(sp, btn) {
+      curSpace = sp;
+      curIdx = 0;
+      document.querySelectorAll(".space-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderStrip();
+      renderCase();
+    }
+
+    function renderStrip() {
+      const list = CASES[curSpace];
+      document.getElementById("caseStrip").innerHTML = list.map((c, i) => {
+        const done = !!progress[c.id];
+        return `<button class="c-pill ${i === curIdx ? 'active' : ''} ${done ? 'done' : ''}" onclick="selectCase(${i})">${done ? '✓ ' : ''}${c.short}</button>`;
+      }).join("");
+      document.getElementById("totalDone").textContent = Object.keys(progress).length;
+    }
+
+    function selectCase(i) {
+      curIdx = i;
+      renderStrip();
+      renderCase();
+    }
+
+    function renderCase() {
+      const c = CASES[curSpace][curIdx];
+      const pTags = c.pillars.map(p => {
+        const owned = backpack.has(p);
+        return `<span class="ptag ${owned ? 'gold-owned' : ''}">${owned ? '★ Твій ключ: ' : '🔭 '}${PILLAR_NAMES[p].short} (${PILLAR_NAMES[p].name})</span>`;
+      }).join("");
+      document.getElementById("caseHeader").innerHTML = `<h2>${c.title}</h2><div class="pillar-tags">${pTags}</div>`;
+      document.getElementById("caseStory").innerHTML = c.story;
+      document.getElementById("factorList").innerHTML = c.factors.map((f, i) => {
+        const owned = backpack.has(f.p);
+        const tag = owned ? `<span style="color:#6E4C00; font-size:0.78rem; font-weight:700;"> [★ твій ключ із ${PILLAR_NAMES[f.p].short}]</span>` : "";
+        return `<label class="factor-row" id="frow_${i}"><input type="checkbox" id="fchk_${i}" /><div><span>${f.text}</span>${tag}<span class="f-meta" id="fmeta_${i}" style="display:none;"></span></div></label>`;
+      }).join("");
+      document.getElementById("caseResult").className = "feedback";
+      document.getElementById("nextCaseBtn").style.display = "none";
+    }
+
+    function resetCurrentCase() { renderCase(); }
+
+    function checkCurrentCase() {
+      const c = CASES[curSpace][curIdx];
+      let hit = 0, totalValid = 0, trapsPicked = 0;
+      const byPillar = {};
+      const missedBooks = new Set();
+
+      c.factors.forEach((f, i) => {
+        const checked = document.getElementById("fchk_" + i).checked;
+        const row = document.getElementById("frow_" + i);
+        const meta = document.getElementById("fmeta_" + i);
+        row.classList.remove("res-hit", "res-miss", "res-trap");
+        meta.style.display = "block";
+        if (f.valid) {
+          totalValid++;
+          if (!byPillar[f.p]) byPillar[f.p] = [0, 0];
+          byPillar[f.p][1]++;
+          if (checked) {
+            hit++;
+            byPillar[f.p][0]++;
+            row.classList.add("res-hit");
+            meta.innerHTML = `✅ <strong>Враховано!</strong> (${PILLAR_NAMES[f.p].short}) — ${f.exp}`;
+          } else {
+            row.classList.add("res-miss");
+            missedBooks.add(`${PILLAR_NAMES[f.p].short}: ${PILLAR_NAMES[f.p].book}`);
+            meta.innerHTML = `🔭 <strong>Новий горизонт (${PILLAR_NAMES[f.p].short}):</strong> ${f.exp}`;
+          }
+        } else {
+          if (checked) {
+            trapsPicked++;
+            row.classList.add("res-trap");
+            meta.innerHTML = `⚠️ <strong>Обережно, це пастка!</strong> ${f.exp}`;
+          } else {
+            meta.innerHTML = `🛡️ <strong>Пастку успішно обійдено:</strong> ${f.exp}`;
+          }
+        }
       });
 
-      document.getElementById("shownCount").textContent = items.length;
-      if (!items.length) {
-        grid.innerHTML = `<div class="item-card" style="grid-column:1/-1; text-align:center;"><h3>Нічого не знайдено за цим запитом</h3><p>Спробуйте очистити поле пошуку або обрати іншу вікову вкладку.</p></div>`;
+      progress[c.id] = { hit, totalValid, trapsPicked, byPillar };
+      try { localStorage.setItem("zs_lab_prog", JSON.stringify(progress)); } catch (e) {}
+      renderStrip();
+      renderHorizonMap();
+
+      const fb = document.getElementById("caseResult");
+      const allGood = hit === totalValid && trapsPicked === 0;
+      fb.className = "feedback show " + (allGood ? "ok" : "warn");
+      const missHint = missedBooks.size
+        ? `<br><strong>Які книги відкривають решту факторів цієї справи:</strong> ${Array.from(missedBooks).join(" · ")}.`
+        : "";
+      fb.innerHTML =
+        `<strong>Ти врахував(ла) ${hit} із ${totalValid} ключових факторів` +
+        (trapsPicked ? ` (і зачепив(ла) ${trapsPicked} пастку — подивись червоне пояснення вище)` : ` і не попався(лась) на жодну пастку!`) +
+        `</strong>${missHint}`;
+
+      if (curIdx < CASES[curSpace].length - 1) {
+        document.getElementById("nextCaseBtn").style.display = "inline-flex";
+      }
+    }
+
+    function goNextCase() {
+      if (curIdx < CASES[curSpace].length - 1) {
+        curIdx++;
+        renderStrip();
+        renderCase();
+        window.scrollTo({ top: 180, behavior: "smooth" });
+      }
+    }
+
+    function renderHorizonMap() {
+      const totals = { T1: [0,0], T2: [0,0], T3: [0,0], T4: [0,0], SA: [0,0] };
+      let allH = 0, allT = 0;
+      Object.values(progress).forEach(pr => {
+        allH += pr.hit; allT += pr.totalValid;
+        Object.entries(pr.byPillar || {}).forEach(([p, arr]) => {
+          if (totals[p]) { totals[p][0] += arr[0]; totals[p][1] += arr[1]; }
+        });
+      });
+
+      const doneN = Object.keys(progress).length;
+      document.getElementById("mapSummary").innerHTML = doneN === 0
+        ? "Пройди хоча б один виклик вище — і карта покаже твої сильні опори та нові горизонти без жодних оцінок."
+        : `Досліджено викликів: <strong>${doneN} із 10</strong> · Середня точність бачення факторів: <strong>${allT ? Math.round((allH/allT)*100) : 0}%</strong>. Кожен новий том додає нову лінзу до того самого реального світу!`;
+
+      document.getElementById("horizonGrid").innerHTML = Object.entries(PILLAR_NAMES).map(([code, info]) => {
+        const [h, t] = totals[code];
+        const pct = t ? Math.round((h/t)*100) : 0;
+        const owned = backpack.has(code);
+        return `
+          <div class="h-card">
+            <strong>${owned ? '★ ' : ''}${info.short}</strong>
+            <span>${info.name}</span>
+            <div class="h-bar"><div class="h-fill" style="width:${pct}%"></div></div>
+            <div style="font-size:0.77rem; color:var(--muted);">${t ? `Враховано: ${h} / ${t} (${pct}%)` : (owned ? 'Є у рюкзаку — перевір у справах!' : 'Новий горизонт')}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function pickTopic(t, btn) {
+      currentTopic = t;
+      document.querySelectorAll(".topic-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    function sendQuietNote() {
+      const msg = document.getElementById("fbMsg").value.trim();
+      const contact = document.getElementById("fbContact").value.trim();
+      const st = document.getElementById("fbStatus");
+      if (msg.length < 3) {
+        st.className = "feedback show warn";
+        st.innerHTML = "Напишіть хоча б кілька слів у записці.";
         return;
       }
-
-      grid.innerHTML = items.map(it => `
-        <article class="item-card ${it.type === 'workbook' ? 'workbook' : ''}">
-          <div>
-            <div class="card-top">
-              <span class="tag-series">${it.series}</span>
-              <span class="tag-age">${it.ageLabel}</span>
-            </div>
-            <h3>${it.title}</h3>
-            <p class="item-sub">${it.subtitle}</p>
-            <p class="item-desc">${it.desc}</p>
-            ${it.format ? `<div class="item-meta">📐 ${it.format}</div>` : ""}
-            <ul class="hl-list">${it.highlights.map(h => `<li>✓ ${h}</li>`).join("")}</ul>
-          </div>
-          <div class="card-actions">
-            <button class="btn sm" onclick="openTeaser('${it.id}')">✨ Спробувати тизер</button>
-            <a class="btn sm bronze" href="${it.buyUrl}" target="_blank" rel="noopener">📩 Замовити</a>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function openTeaser(id) {
-      const it = CATALOG_ITEMS.find(x => x.id === id);
-      if (!it || !it.teasers || !it.teasers.length) return;
-      const t = it.teasers[0];
-      document.getElementById("mSeries").textContent = it.series + " · " + it.ageLabel;
-      document.getElementById("mTitle").textContent = it.title;
-      document.getElementById("mQuestion").textContent = t.q;
-      document.getElementById("mBuyBtn").href = it.buyUrl;
-      const fb = document.getElementById("mFeedback");
-      fb.className = "t-fb"; fb.innerHTML = "";
-      document.getElementById("mOpts").innerHTML = t.opts.map((o, idx) =>
-        `<button class="t-opt" onclick="checkTeaser('${id}', ${idx}, this)">${o}</button>`
-      ).join("");
-      document.getElementById("teaserModal").classList.add("open");
-    }
-
-    function checkTeaser(id, chosen, btn) {
-      const it = CATALOG_ITEMS.find(x => x.id === id);
-      const t = it.teasers[0];
-      const opts = document.querySelectorAll("#mOpts .t-opt");
-      opts.forEach((b, i) => {
-        b.disabled = true;
-        if (i === t.ans) b.classList.add("ok");
-      });
-      const fb = document.getElementById("mFeedback");
-      if (chosen === t.ans) {
-        fb.className = "t-fb show ok";
-        fb.innerHTML = "<strong>Точно!</strong> " + t.exp;
+      if (FEEDBACK_URL) {
+        st.className = "feedback show warn";
+        st.innerHTML = "Надсилаємо записку…";
+        fetch(FEEDBACK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ page: PAGE_NAME, topic: currentTopic, message: msg, contact: contact })
+        }).then(() => {
+          document.getElementById("fbMsg").value = "";
+          document.getElementById("fbContact").value = "";
+          st.className = "feedback show ok";
+          st.innerHTML = "<strong>Дякуємо!</strong> Вашу записку тихо передано автору.";
+        }).catch(() => {
+          st.className = "feedback show warn";
+          st.innerHTML = "Не вдалося надіслати автоматично. Можете написати в Instagram: <a href='https://www.instagram.com/ksunjka3/' target='_blank' rel='noopener'>@ksunjka3</a>.";
+        });
       } else {
-        btn.classList.add("err");
-        fb.className = "t-fb show err";
-        fb.innerHTML = "<strong>Гарна спроба!</strong> " + t.exp;
+        try {
+          const prev = JSON.parse(localStorage.getItem("zs_quiet_notes") || "[]");
+          prev.push({ date: new Date().toLocaleDateString("uk-UA"), topic: currentTopic, msg: msg });
+          localStorage.setItem("zs_quiet_notes", JSON.stringify(prev));
+        } catch (e) {}
+        st.className = "feedback show ok";
+        st.innerHTML = `<strong>Записку збережено!</strong> Щоб поспілкуватися особисто, напишіть автору в <a href="https://www.instagram.com/ksunjka3/" target="_blank" rel="noopener">Instagram @ksunjka3</a>.`;
       }
     }
 
-    function closeTeaser() {
-      document.getElementById("teaserModal").classList.remove("open");
-    }
-
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeTeaser(); });
-    renderCatalog();
+    initBackpackUI();
+    renderStrip();
+    renderCase();
+    renderHorizonMap();
   </script>
 </body>
 </html>
