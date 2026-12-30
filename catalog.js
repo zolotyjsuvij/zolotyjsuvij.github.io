@@ -3,7 +3,7 @@
 // з унікальними пробними тизерами (без дублювання сюжетів книг).
 
 const ORDER_URL = "https://www.instagram.com/ksunjka3/";
-const OPEN_DEMO_URL = "https://suvij-demo.github.io/";
+const OPEN_DEMO_URL = "https://zolotyjsuvij.github.io/demo/";
 
 const CATALOG_ITEMS = [
   // ======================== ТОМ 1 (КН. 1–3) ========================
