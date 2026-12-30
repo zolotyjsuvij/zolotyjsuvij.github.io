@@ -3,399 +3,340 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Золотий Сувій · Екосистема книг, зошитів і тренажерів</title>
+  <meta name="description" content="Сімейна освітньо-правова серія «Золотий Сувій» (© ДАРІКСАНВІКІ): 13 ілюстрованих книг та 8 робочих зошитів для дітей 3,5–16+ років і дорослих. Чесні угоди, математика грошей, спокій у документах." />
+  <title>Сімейна освітньо-правова серія «Золотий Сувій» · Вітрина-навігатор</title>
   <style>
     :root {
-      --bg: #F7F3E8;
-      --paper: #FFFDF8;
-      --emerald: #184233;
-      --emerald-2: #245C47;
-      --gold: #C8963E;
-      --gold-soft: #F3E4C2;
-      --ink: #1C2320;
-      --muted: #56635D;
-      --ok: #1E6B47;
-      --err: #A63A3A;
-      --soon: #9E6B1E;
-      --radius: 18px;
+      --emerald: #1E4D3B;
+      --emerald-dark: #133528;
+      --bronze: #9E6B1E;
+      --gold: #C99A4B;
+      --gold-soft: #F4E7C8;
+      --parchment: #FDF8EC;
+      --mint: #F2F7F4;
+      --white: #FFFFFF;
+      --ink: #1F2622;
+      --muted: #56635C;
+      --ok-bg: #E7F5ED; --ok-border: #2C7A4E; --ok-text: #164C2E;
+      --err-bg: #FDECEC; --err-border: #C53030; --err-text: #861C1C;
+      --radius: 15px;
+      --shadow: 0 7px 22px rgba(30, 77, 59, 0.08);
     }
-
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(200, 150, 62, 0.16), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(24, 66, 51, 0.12), transparent 40%),
-        var(--bg);
-      color: var(--ink);
-      line-height: 1.58;
+      margin: 0; font-family: Georgia, "Times New Roman", serif;
+      background: var(--parchment); color: var(--ink); line-height: 1.6;
     }
 
-    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 18px; }
-
-    .topbar {
-      position: sticky; top: 0; z-index: 40;
-      backdrop-filter: blur(10px);
-      background: rgba(24, 66, 51, 0.94);
-      border-bottom: 1px solid rgba(243, 228, 194, 0.35);
-      color: #FFFDF8;
-    }
-    .topbar-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 12px 0; flex-wrap: wrap;
-    }
-    .brand {
-      display: flex; align-items: center; gap: 10px;
-      font-family: Georgia, serif; font-weight: 700;
-      text-decoration: none; color: #FFFDF8;
-    }
-    .seal {
-      width: 34px; height: 34px; border-radius: 50%;
-      background: linear-gradient(135deg, #F3D48E, var(--gold));
-      color: var(--emerald); display: grid; place-items: center;
-      font-weight: 900; font-size: 15px;
-    }
-    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
-    .nav-links a {
-      color: #E8F2ED; text-decoration: none; font-size: 13px; font-weight: 600;
-      padding: 6px 11px; border-radius: 999px;
-      border: 1px solid rgba(243, 228, 194, 0.25);
-    }
-    .nav-links a:hover { background: rgba(243, 228, 194, 0.16); color: #FFFDF8; }
-
+    /* HERO */
     .hero {
-      background: linear-gradient(145deg, #113025 0%, var(--emerald) 55%, var(--emerald-2) 100%);
-      color: #FFFDF8; padding: 50px 0 44px;
+      background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 60%, #266049 100%);
+      color: var(--parchment); padding: 36px 18px 30px; text-align: center;
       border-bottom: 4px solid var(--gold);
     }
-    .hero-grid {
-      display: grid; grid-template-columns: 1.3fr 0.95fr;
-      gap: 28px; align-items: center;
+    .hero-badge {
+      display: inline-block; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #F4D89B; border: 1px solid rgba(201,154,75,0.6); padding: 4px 14px; border-radius: 999px; margin-bottom: 12px;
     }
-    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
-    .eyebrow {
-      display: inline-flex; font-size: 12px; font-weight: 700;
-      letter-spacing: 0.1em; text-transform: uppercase; color: #F4D794;
-      background: rgba(255,255,255,0.09); border: 1px solid rgba(244, 215, 148, 0.45);
-      padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+    .hero h1 { margin: 0 0 10px; font-size: clamp(1.6rem, 4vw, 2.35rem); color: #FFFDF7; line-height: 1.22; }
+    .hero p { margin: 0 auto 18px; max-width: 780px; font-size: 1rem; color: #DFEFE7; }
+
+    .hero-stats {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 18px;
     }
-    .hero h1 {
-      margin: 0 0 12px; font-family: Georgia, serif;
-      font-size: clamp(28px, 4.6vw, 46px); line-height: 1.12;
+    .stat-chip {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(201,154,75,0.45);
+      border-radius: 999px; padding: 5px 14px; font-size: 0.84rem; color: #F7E8C7;
     }
-    .hero p { margin: 0 0 20px; font-size: 15.5px; color: #DCE9E2; max-width: 610px; }
-    .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    /* BUTTONS */
     .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 17px; border-radius: 12px; font-weight: 700;
-      font-size: 14px; text-decoration: none; border: 1.5px solid transparent;
-      cursor: pointer; transition: transform 0.15s ease;
+      font-family: Georgia, serif; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 10px; border: 1.5px solid var(--gold);
+      background: var(--emerald); color: var(--parchment); font-weight: 700; font-size: 0.9rem;
+      text-decoration: none; cursor: pointer; transition: all 0.16s ease;
     }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-gold { background: linear-gradient(135deg, #F4D794, var(--gold)); color: #1A140B; }
-    .btn-ghost { background: rgba(255,255,255,0.1); color: #FFFDF8; border-color: rgba(243, 228, 194, 0.5); }
+    .btn:hover { background: var(--emerald-dark); transform: translateY(-1px); }
+    .btn.bronze { background: var(--bronze); color: var(--white); }
+    .btn.bronze:hover { background: #815515; }
+    .btn.light { background: var(--parchment); color: var(--emerald); }
+    .btn.light:hover { background: var(--gold-soft); }
+    .btn.sm { padding: 8px 13px; font-size: 0.83rem; }
 
-    .hero-card {
-      background: rgba(255, 253, 248, 0.08);
-      border: 1.5px solid rgba(243, 228, 194, 0.45);
-      border-radius: var(--radius); padding: 20px;
-    }
-    .hero-card h2 { margin: 0 0 8px; font-family: Georgia, serif; font-size: 19px; color: #F4D794; }
-    .try-box {
-      background: var(--paper); color: var(--ink);
-      border-radius: 14px; padding: 14px; margin-top: 10px;
-    }
-    .try-clause { font-family: Georgia, serif; font-size: 14px; margin: 0 0 10px; }
-    .try-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .chip-btn {
-      padding: 7px 11px; border-radius: 10px;
-      border: 1.5px solid var(--emerald); background: #FFFDF8;
-      color: var(--emerald); font-weight: 700; font-size: 12.5px; cursor: pointer;
-    }
-    .chip-btn.active { background: var(--emerald); color: #FFFDF8; }
-    .try-result {
-      margin-top: 10px; font-size: 13px; padding: 10px 12px;
-      border-radius: 10px; background: #EEF6F1; border-left: 4px solid var(--ok);
-      display: none;
-    }
-
-    section.block { padding: 36px 0; }
-    .sec-head h2 {
-      margin: 0; font-family: Georgia, serif;
-      font-size: clamp(22px, 3vw, 30px); color: var(--emerald);
-    }
-    .sec-head p { margin: 4px 0 18px; color: var(--muted); font-size: 14.5px; max-width: 680px; }
+    /* CONTAINER & FILTERS */
+    .container { max-width: 1120px; margin: 24px auto 56px; padding: 0 16px; }
 
     .filter-panel {
-      background: var(--paper); border: 1.5px solid var(--gold-soft);
-      border-radius: var(--radius); padding: 14px 16px; margin-bottom: 20px;
-      display: grid; gap: 10px;
+      background: var(--white); border: 1.5px solid var(--gold); border-radius: var(--radius);
+      padding: 16px 18px; margin-bottom: 22px; box-shadow: var(--shadow);
     }
-    .filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .filter-label {
-      font-size: 12px; font-weight: 800; color: var(--emerald);
-      min-width: 96px; text-transform: uppercase; letter-spacing: 0.05em;
+    .filter-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;
     }
+    .filter-head h2 { margin: 0; color: var(--emerald); font-size: 1.15rem; }
+    .search-box {
+      font-family: Georgia, serif; padding: 8px 12px; border: 1.5px solid #CBB88F;
+      border-radius: 10px; background: var(--parchment); font-size: 0.9rem; min-width: 220px; flex: 0 1 280px;
+    }
+    .age-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .f-btn {
+      font-family: Georgia, serif; padding: 8px 14px; border-radius: 999px;
+      border: 1.5px solid var(--gold); background: var(--parchment); color: var(--emerald);
+      font-weight: 700; font-size: 0.84rem; cursor: pointer; transition: all 0.16s ease;
+    }
+    .f-btn:hover { background: var(--mint); }
+    .f-btn.active { background: var(--emerald); color: var(--parchment); border-color: var(--emerald); }
 
+    /* CATALOG GRID */
     .catalog-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px;
     }
     .item-card {
-      background: var(--paper); border: 1.5px solid #DECFA9;
-      border-radius: var(--radius); padding: 18px;
+      background: var(--white); border: 1.5px solid var(--gold); border-radius: var(--radius);
+      padding: 18px 20px; box-shadow: var(--shadow);
       display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-      box-shadow: 0 6px 20px rgba(24, 66, 51, 0.05);
+      transition: transform 0.18s ease;
     }
-    .item-card.hidden-card { display: none; }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .tag { font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #EEF5F1; color: var(--emerald); }
-    .status { font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
-    .status.available { background: #E3F4EB; color: var(--ok); }
-    .status.soon { background: #FDF1DC; color: var(--soon); }
-    .item-card h3 { margin: 8px 0 4px; font-family: Georgia, serif; font-size: 19px; color: var(--emerald); }
-    .meta-line { font-size: 12.5px; font-weight: 700; color: var(--soon); margin-bottom: 6px; }
-    .benefit-txt { font-size: 13.6px; color: var(--ink); margin: 0 0 8px; }
-    .kit-list { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
-    .kit-list li { margin-bottom: 3px; }
-    .card-foot {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 8px; border-top: 1px dashed #DECFA9; padding-top: 12px; flex-wrap: wrap;
-    }
-    .link-action { font-size: 13px; font-weight: 800; color: var(--emerald); text-decoration: none; }
-    .link-action:hover { text-decoration: underline; }
+    .item-card:hover { transform: translateY(-2px); }
+    .item-card.workbook { background: var(--mint); border-style: dashed; }
 
-    /* Teaser Modal */
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(17, 36, 28, 0.62);
-      display: none; align-items: center; justify-content: center;
-      padding: 16px; z-index: 100;
+    .card-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; align-items: center; }
+    .tag-series {
+      font-size: 0.74rem; font-weight: 700; color: var(--bronze);
+      background: #FEF6E3; border: 1px solid var(--gold); padding: 2px 10px; border-radius: 999px;
     }
-    .modal-bg.open { display: flex; }
-    .modal-card {
-      max-width: 540px; width: 100%; background: var(--paper);
-      border: 2px solid var(--gold); border-radius: 18px; padding: 20px;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.28);
+    .tag-age {
+      font-size: 0.74rem; font-weight: 700; color: var(--emerald);
+      background: var(--mint); border: 1px solid #B7D3C5; padding: 2px 10px; border-radius: 999px;
     }
-    .modal-card h3 { margin: 0 0 8px; font-family: Georgia, serif; color: var(--emerald); }
-    .modal-opt {
-      width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 8px;
-      border-radius: 10px; border: 1.5px solid #D5C7A3; background: #FFFDF8;
-      font-size: 13.5px; cursor: pointer; color: var(--ink); font-family: inherit;
+    .item-card h3 { margin: 8px 0 4px; color: var(--emerald); font-size: 1.12rem; line-height: 1.3; }
+    .item-sub { margin: 0 0 8px; font-size: 0.86rem; color: var(--bronze); font-style: italic; }
+    .item-desc { margin: 0 0 10px; font-size: 0.9rem; color: var(--ink); }
+    .item-meta { font-size: 0.79rem; color: var(--muted); margin-bottom: 8px; }
+    .hl-list { list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .hl-list li {
+      font-size: 0.77rem; background: var(--parchment); border: 1px solid #DFCFA9;
+      padding: 3px 9px; border-radius: 8px; color: var(--emerald-dark);
     }
-    .modal-opt:hover:not(:disabled) { border-color: var(--emerald); background: #EEF6F1; }
-    .modal-opt.ok { background: #E3F4EB; border-color: var(--ok); color: var(--ok); font-weight: 700; }
-    .modal-opt.err { background: #FDECEC; border-color: var(--err); color: var(--err); }
-    .modal-fb {
-      margin-top: 8px; padding: 10px 12px; border-radius: 10px;
-      font-size: 13.2px; display: none;
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; border-top: 1px solid #EADDC2; }
+
+    /* MODAL TEASER */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 38, 29, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
     }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--white); border: 2px solid var(--gold); border-radius: 16px;
+      max-width: 580px; width: 100%; padding: 22px; box-shadow: 0 16px 44px rgba(0,0,0,0.28);
+      max-height: 90vh; overflow-y: auto;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .modal-head h3 { margin: 0; color: var(--emerald); font-size: 1.15rem; }
+    .close-x {
+      background: var(--parchment); border: 1px solid var(--gold); border-radius: 8px;
+      font-size: 1rem; padding: 4px 10px; cursor: pointer; color: var(--emerald); font-weight: 700;
+    }
+    .t-opt {
+      display: block; width: 100%; text-align: left; font-family: Georgia, serif;
+      padding: 11px 13px; margin: 8px 0; border-radius: 10px; border: 1.5px solid #D4C198;
+      background: var(--parchment); color: var(--ink); font-size: 0.92rem; cursor: pointer;
+    }
+    .t-opt:hover:not(:disabled) { background: var(--mint); border-color: var(--emerald); }
+    .t-opt.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 700; }
+    .t-opt.err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+    .t-fb { margin-top: 10px; padding: 12px 14px; border-radius: 10px; font-size: 0.9rem; display: none; }
+    .t-fb.show { display: block; }
+    .t-fb.ok { background: var(--ok-bg); color: var(--ok-text); border: 1.5px solid var(--ok-border); }
+    .t-fb.err { background: var(--err-bg); color: var(--err-text); border: 1.5px solid var(--err-border); }
+
+    /* PHILOSOPHY BAND */
+    .pillars {
+      margin-top: 28px; background: var(--white); border: 1.5px solid var(--gold);
+      border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow);
+    }
+    .pillars h2 { margin: 0 0 10px; color: var(--emerald); font-size: 1.25rem; }
+    .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .pillar-box { background: var(--parchment); border: 1px solid #DFCFA9; border-radius: 11px; padding: 13px; }
+    .pillar-box strong { display: block; color: var(--emerald); margin-bottom: 4px; }
 
     footer {
-      background: var(--emerald); color: #DCE9E2; padding: 24px 0;
-      margin-top: 24px; font-size: 13.5px;
+      text-align: center; padding: 22px 16px 36px; font-size: 0.84rem; color: var(--muted);
+      border-top: 1px solid #DFD2B5; max-width: 1120px; margin: 0 auto;
     }
-    .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    footer a { color: #F4D794; text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#top">
-        <span class="seal">ЗС</span>
-        <span>Золотий Сувій · ДАРІКСАНВІКІ</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#navigator">Каталог (7 книг + 8 зошитів)</a>
-        <a href="https://instagram.com/zolotyjsuvij" target="_blank" rel="noopener">Замовити / Instagram</a>
-      </nav>
+
+  <header class="hero">
+    <div class="hero-badge">Авторська освітньо-правова методика · © ДАРІКСАНВІКІ, 2026</div>
+    <h1>Сімейна серія «Золотий Сувій»</h1>
+    <p>Єдина екосистема дорослішання від 3,5 до 99 років: казки, вірші, детективні розслідування й підліткові практикуми, які вчать спокою, чесних угод, математики грошей та гідного захисту власних кордонів.</p>
+    <div class="hero-stats">
+      <span class="stat-chip">📚 13 готових книг (Томи 1–4 · Д1–Д7 · Спецкнига А)</span>
+      <span class="stat-chip">📝 8 робочих зошитів</span>
+      <span class="stat-chip">🛡️ Подвійне дно: Дитина + Дорослий</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn bronze" href="https://suvij-demo.github.io/" target="_blank" rel="noopener">🎮 Відкрити безкоштовне демо</a>
+      <a class="btn light" href="https://www.instagram.com/ksunjka3/" target="_blank" rel="noopener">📩 Замовити / дізнатися про наклад</a>
     </div>
   </header>
 
-  <section class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow">Освітньо-правова та фінансова екосистема · 3,5–99 років</div>
-        <h1>Книги, які вчать читати не лише рядки, а й наслідки</h1>
-        <p>Серія «Золотий Сувій» поєднує віршовані букварі, сюжетні казки, робочі зошити та інтерактивні QR-тренажери — щоб діти вчилися впевнено діяти в житті, а батьки й вчителі мали готові інструменти.</p>
-        <div class="hero-cta">
-          <a class="btn btn-gold" href="#navigator">Підібрати книгу або зошит</a>
-          <a class="btn btn-ghost" href="https://instagram.com/zolotyjsuvij" target="_blank" rel="noopener">Написати в Instagram ↗</a>
+  <main class="container">
+    <section class="filter-panel">
+      <div class="filter-head">
+        <h2>Обери вік читача або формат (<span id="shownCount">21</span> позицій)</h2>
+        <input id="searchInput" class="search-box" type="search" placeholder="Пошук за темою чи назвою..." oninput="renderCatalog()" />
+      </div>
+      <div class="age-filters" role="tablist" aria-label="Фільтр за віком">
+        <button class="f-btn active" onclick="setFilter('all', this)">Усі (21)</button>
+        <button class="f-btn" onclick="setFilter('3_5', this)">🌱 3,5–5 років</button>
+        <button class="f-btn" onclick="setFilter('6_10', this)">📖 6–10 років</button>
+        <button class="f-btn" onclick="setFilter('10_13', this)">🧭 10–13 років</button>
+        <button class="f-btn" onclick="setFilter('14_16', this)">⚡ 14–16 років</button>
+        <button class="f-btn" onclick="setFilter('17_plus', this)">🏛️ 17+ і дорослі</button>
+        <button class="f-btn" onclick="setFilter('workbooks', this)">📝 Робочі зошити (8)</button>
+      </div>
+    </section>
+
+    <section id="catalogGrid" class="catalog-grid" aria-live="polite"></section>
+
+    <section class="pillars">
+      <h2>Три опори серії «Золотий Сувій»</h2>
+      <div class="pillars-grid">
+        <div class="pillar-box">
+          <strong>1. Мої кордони і До-віра</strong>
+          Мої кордони закінчуються там, де починаються кордони іншого. Знання правил — це щит для гідності, а не пастка проти слабшого.
+        </div>
+        <div class="pillar-box">
+          <strong>2. Книга самодостатня на папері</strong>
+          Усі сюжети, ілюстрації, «Шукалки», словнички та опори для батьків працюють без смартфона. QR-тренажери — приємний інтерактивний бонус.
+        </div>
+        <div class="pillar-box">
+          <strong>3. Вчимося разом без страху</strong>
+          Дитина отримує життєву історію й простий алгоритм спокою, а дорослий поруч — чітку прикладну опору без сухих лекцій.
         </div>
       </div>
-
-      <div class="hero-card">
-        <h2>Спробуйте за 1 хвилину</h2>
-        <p style="margin:0;font-size:13.5px;color:#DCE9E2;">Уявіть анкету або договір. Який пункт варто зупинити перед підписом?</p>
-        <div class="try-box">
-          <p class="try-clause">«Клієнт надає безстрокову згоду на передачу даних партнерам та зміну тарифів на сайті в односторонньому порядку».</p>
-          <div class="try-actions">
-            <button type="button" class="chip-btn" onclick="checkDemo('ok', this)">Поставити застереження</button>
-            <button type="button" class="chip-btn" onclick="checkDemo('no', this)">Підписати як є</button>
-          </div>
-          <div class="try-result" id="demoResult"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <main class="wrap">
-    <section class="block" id="navigator">
-      <div class="sec-head">
-        <h2>Навігатор книг і робочих зошитів</h2>
-        <p>Оберіть вік дитини або формат — і спробуйте пробну задачу-тизер до будь-якої книги чи зошита прямо на вітрині. Доступ до повних тренажерів відкривається за QR-кодами всередині друкованих видань.</p>
-      </div>
-
-      <div class="filter-panel">
-        <div class="filter-row" id="ageFilters">
-          <span class="filter-label">Вік дитини</span>
-          <button type="button" class="chip-btn active" data-age="all">Усі віки</button>
-          <button type="button" class="chip-btn" data-age="3-5">3,5–5 років</button>
-          <button type="button" class="chip-btn" data-age="6-9">6–9 років</button>
-          <button type="button" class="chip-btn" data-age="10-14">10–14 років</button>
-          <button type="button" class="chip-btn" data-age="15+">15+ і дорослі</button>
-        </div>
-        <div class="filter-row" id="typeFilters">
-          <span class="filter-label">Формат</span>
-          <button type="button" class="chip-btn active" data-type="all">Усе разом</button>
-          <button type="button" class="chip-btn" data-type="book">Книги (7 + Том 4)</button>
-          <button type="button" class="chip-btn" data-type="workbook">Робочі зошити (8)</button>
-        </div>
-      </div>
-
-      <div class="catalog-grid" id="catalogGrid"></div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap foot-inner">
-      <div><strong>Золотий Сувій · ДАРІКСАНВІКІ</strong> · Освітньо-правова та фінансова серія</div>
-      <div><a href="https://instagram.com/zolotyjsuvij" target="_blank" rel="noopener">Instagram: @zolotyjsuvij</a></div>
-    </div>
-  </footer>
-
-  <!-- Teaser Modal -->
-  <div class="modal-bg" id="teaserModal" onclick="if(event.target===this) closeTeaser()">
-    <div class="modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-        <span class="tag" id="mBookTag">Пробна задача-тизер</span>
-        <button type="button" class="chip-btn" onclick="closeTeaser()">✕</button>
+  <!-- TEASER MODAL -->
+  <div id="teaserModal" class="modal-backdrop" onclick="if(event.target===this) closeTeaser()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span id="mSeries" class="tag-series"></span>
+          <h3 id="mTitle" style="margin-top:6px;"></h3>
+        </div>
+        <button class="close-x" onclick="closeTeaser()" aria-label="Закрити">✕</button>
       </div>
-      <h3 id="mTitle"></h3>
-      <p id="mStory" style="font-size:14px;margin:0 0 12px;"></p>
+      <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">Унікальна пробна міні-задача (не повторює і не спойлерить сюжет самої книги):</p>
+      <p id="mQuestion" style="font-weight:700; color:var(--ink);"></p>
       <div id="mOpts"></div>
-      <div id="mFb" class="modal-fb"></div>
+      <div id="mFeedback" class="t-fb"></div>
+      <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
+        <a id="mBuyBtn" class="btn sm bronze" href="https://www.instagram.com/ksunjka3/" target="_blank" rel="noopener">📩 Запитати про книгу</a>
+        <button class="btn sm light" onclick="closeTeaser()">Закрити</button>
+      </div>
     </div>
   </div>
 
-  <script src="catalog_v7_2.js"></script>
+  <footer>
+    <strong>Сімейна освітньо-правова серія «Золотий Сувій» · Авторська методика © ДАРІКСАНВІКІ, 2026</strong><br>
+    Видання мають освітньо-пізнавальний характер і не замінюють індивідуальної консультації адвоката чи юриста. QR-тренажери є бонусом: кожна книга працює повноцінно й без них.
+  </footer>
+
+  <script src="catalog.js"></script>
   <script>
-    let activeAge = "all";
-    let activeType = "all";
+    let currentFilter = "all";
 
-    function renderCatalog() {
-      const items = window.ZS_CATALOG || [];
-      const grid = document.getElementById("catalogGrid");
-      grid.innerHTML = items.map(item => {
-        const matchAge = activeAge === "all" || (item.ageGroups && item.ageGroups.includes(activeAge));
-        const matchType = activeType === "all" || item.type === activeType;
-        const hide = !(matchAge && matchType) ? "hidden-card" : "";
-        const typeLabel = item.type === "workbook" ? "Робочі зошити" : "Книга";
-        const hasTeaser = item.teasers && item.teasers.length > 0;
-
-        return `
-          <article class="item-card ${hide}">
-            <div>
-              <div class="card-top">
-                <span class="tag">${typeLabel}</span>
-                <span class="status ${item.status === "available" ? "available" : "soon"}">${item.statusLabel}</span>
-              </div>
-              <h3>${item.title}</h3>
-              <div class="meta-line">${item.subtitle}</div>
-              <p class="benefit-txt">${item.benefit}</p>
-              <ul class="kit-list">
-                ${(item.kit || []).map(k => `<li>${k}</li>`).join("")}
-              </ul>
-            </div>
-            <div class="card-foot">
-              ${hasTeaser ? `<button type="button" class="chip-btn" onclick="openTeaser('${item.id}')">🎯 Пробна задача</button>` : `<span></span>`}
-              <a class="link-action" href="${item.buyUrl || '#'}" target="_blank" rel="noopener">Дізнатися / Замовити →</a>
-            </div>
-          </article>
-        `;
-      }).join("");
+    function setFilter(f, btn) {
+      currentFilter = f;
+      document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderCatalog();
     }
 
-    document.querySelectorAll("#ageFilters .chip-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#ageFilters .chip-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeAge = btn.dataset.age;
-        renderCatalog();
+    function renderCatalog() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const grid = document.getElementById("catalogGrid");
+      const items = CATALOG_ITEMS.filter(it => {
+        const ageMatch = currentFilter === "all" || it.ages.includes(currentFilter);
+        if (!ageMatch) return false;
+        if (!q) return true;
+        const hay = (it.series + " " + it.title + " " + it.subtitle + " " + it.desc + " " + it.highlights.join(" ")).toLowerCase();
+        return hay.includes(q);
       });
-    });
 
-    document.querySelectorAll("#typeFilters .chip-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#typeFilters .chip-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeType = btn.dataset.type;
-        renderCatalog();
-      });
-    });
+      document.getElementById("shownCount").textContent = items.length;
+      if (!items.length) {
+        grid.innerHTML = `<div class="item-card" style="grid-column:1/-1; text-align:center;"><h3>Нічого не знайдено за цим запитом</h3><p>Спробуйте очистити поле пошуку або обрати іншу вікову вкладку.</p></div>`;
+        return;
+      }
 
-    function openTeaser(itemId) {
-      const item = (window.ZS_CATALOG || []).find(x => x.id === itemId);
-      if (!item || !item.teasers || !item.teasers.length) return;
-      const t = item.teasers[0];
-      document.getElementById("mBookTag").textContent = item.title;
-      document.getElementById("mTitle").textContent = t.title;
-      document.getElementById("mStory").textContent = t.story;
-      const fb = document.getElementById("mFb");
-      fb.style.display = "none";
-      const optsEl = document.getElementById("mOpts");
-      optsEl.innerHTML = t.options.map((opt, idx) =>
-        `<button type="button" class="modal-opt" onclick="pickTeaser(${idx}, ${t.correct}, this)">${opt}</button>`
+      grid.innerHTML = items.map(it => `
+        <article class="item-card ${it.type === 'workbook' ? 'workbook' : ''}">
+          <div>
+            <div class="card-top">
+              <span class="tag-series">${it.series}</span>
+              <span class="tag-age">${it.ageLabel}</span>
+            </div>
+            <h3>${it.title}</h3>
+            <p class="item-sub">${it.subtitle}</p>
+            <p class="item-desc">${it.desc}</p>
+            ${it.format ? `<div class="item-meta">📐 ${it.format}</div>` : ""}
+            <ul class="hl-list">${it.highlights.map(h => `<li>✓ ${h}</li>`).join("")}</ul>
+          </div>
+          <div class="card-actions">
+            <button class="btn sm" onclick="openTeaser('${it.id}')">✨ Спробувати тизер</button>
+            <a class="btn sm bronze" href="${it.buyUrl}" target="_blank" rel="noopener">📩 Замовити</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openTeaser(id) {
+      const it = CATALOG_ITEMS.find(x => x.id === id);
+      if (!it || !it.teasers || !it.teasers.length) return;
+      const t = it.teasers[0];
+      document.getElementById("mSeries").textContent = it.series + " · " + it.ageLabel;
+      document.getElementById("mTitle").textContent = it.title;
+      document.getElementById("mQuestion").textContent = t.q;
+      document.getElementById("mBuyBtn").href = it.buyUrl;
+      const fb = document.getElementById("mFeedback");
+      fb.className = "t-fb"; fb.innerHTML = "";
+      document.getElementById("mOpts").innerHTML = t.opts.map((o, idx) =>
+        `<button class="t-opt" onclick="checkTeaser('${id}', ${idx}, this)">${o}</button>`
       ).join("");
-      optsEl.dataset.explain = t.explain;
       document.getElementById("teaserModal").classList.add("open");
     }
 
-    function pickTeaser(idx, correct, btn) {
-      const optsEl = document.getElementById("mOpts");
-      optsEl.querySelectorAll(".modal-opt").forEach((b, i) => {
+    function checkTeaser(id, chosen, btn) {
+      const it = CATALOG_ITEMS.find(x => x.id === id);
+      const t = it.teasers[0];
+      const opts = document.querySelectorAll("#mOpts .t-opt");
+      opts.forEach((b, i) => {
         b.disabled = true;
-        if (i === correct) b.classList.add("ok");
+        if (i === t.ans) b.classList.add("ok");
       });
-      if (idx !== correct) btn.classList.add("err");
-      const fb = document.getElementById("mFb");
-      fb.style.display = "block";
-      fb.style.background = idx === correct ? "#E3F4EB" : "#FDF1DC";
-      fb.style.color = idx === correct ? "#1E6B47" : "#7C5112";
-      fb.innerHTML = `<strong>${idx === correct ? "✓ Точно!" : "💡 Пояснення:"}</strong> ${optsEl.dataset.explain}`;
-    }
-
-    function closeTeaser() { document.getElementById("teaserModal").classList.remove("open"); }
-
-    function checkDemo(choice, el) {
-      document.querySelectorAll(".try-actions .chip-btn").forEach(b => b.classList.remove("active"));
-      el.classList.add("active");
-      const box = document.getElementById("demoResult");
-      box.style.display = "block";
-      if (choice === "ok") {
-        box.style.background = "#EEF6F1";
-        box.style.borderLeftColor = "#1E6B47";
-        box.innerHTML = "<strong>Точно.</strong> Спочатку фіксують межі згоди й вимагають письмові умови — саме так працюють книги й тренажери серії.";
+      const fb = document.getElementById("mFeedback");
+      if (chosen === t.ans) {
+        fb.className = "t-fb show ok";
+        fb.innerHTML = "<strong>Точно!</strong> " + t.exp;
       } else {
-        box.style.background = "#FDF1DC";
-        box.style.borderLeftColor = "#9E6B1E";
-        box.innerHTML = "<strong>Ризик.</strong> «Безстрокова згода» та односторонні зміни на сайті — типові пастки, які розбираємо в Спецкнизі А.";
+        btn.classList.add("err");
+        fb.className = "t-fb show err";
+        fb.innerHTML = "<strong>Гарна спроба!</strong> " + t.exp;
       }
     }
 
+    function closeTeaser() {
+      document.getElementById("teaserModal").classList.remove("open");
+    }
+
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeTeaser(); });
     renderCatalog();
   </script>
 </body>
