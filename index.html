@@ -143,10 +143,27 @@
       background: var(--parchment); border: 1px solid #DFCFA9; border-radius: 12px; padding: 15px 16px; font-size: 0.91rem;
     }
     .mini-box strong { display: block; color: var(--emerald); margin-bottom: 5px; font-size: 0.98rem; }
+    .en-pills-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
     .en-pill {
-      display: inline-block; font-size: 0.75rem; font-weight: 700; color: #1E445A;
-      background: var(--white); border: 1px solid var(--blue-border); border-radius: 999px;
-      padding: 2px 9px; margin: 3px 3px 0 0;
+      font-family: Georgia, serif; display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.79rem; font-weight: 700; color: #1E445A;
+      background: var(--white); border: 1.5px solid var(--blue-border); border-radius: 999px;
+      padding: 5px 12px; cursor: pointer; transition: all 0.16s ease;
+    }
+    .en-pill:hover { background: #DFEEF8; border-color: var(--emerald); color: var(--emerald-dark); transform: translateY(-1px); }
+    .en-pill.active { background: var(--emerald); color: var(--parchment); border-color: var(--emerald); }
+    .en-term-card {
+      display: none; margin-top: 13px; background: var(--white);
+      border: 1.5px solid var(--blue-border); border-left: 4px solid var(--emerald);
+      border-radius: 12px; padding: 14px 16px; font-size: 0.9rem;
+      box-shadow: 0 4px 14px rgba(30,77,59,0.08);
+    }
+    .en-term-card.open { display: block; }
+    .en-term-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .en-term-head strong { color: var(--emerald); font-size: 1rem; }
+    .en-term-foot {
+      margin-top: 10px; padding-top: 8px; border-top: 1px dashed #C7D9E6;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.84rem;
     }
 
     /* FILTER & CATALOG */
@@ -335,6 +352,21 @@
     .house-corridor a:hover { color: var(--bronze); border-bottom-color: var(--bronze); }
     .house-corridor .cur-door { color: var(--bronze); font-weight: 700; }
     .house-corridor .sep { color: #C5B38E; }
+
+    /* FLOATING SCROLL-TO-TOP BUTTON */
+    .to-top-btn {
+      position: fixed; right: 16px; bottom: 20px; z-index: 88;
+      width: 46px; height: 46px; border-radius: 50%;
+      border: 2px solid var(--gold); background: var(--emerald); color: #FFFDF7;
+      font-family: Georgia, serif; font-size: 1.28rem; font-weight: 700; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 0 6px 18px rgba(19, 53, 40, 0.28);
+      opacity: 0; pointer-events: none; transform: translateY(14px);
+      transition: opacity 0.22s ease, transform 0.22s ease, background 0.16s ease;
+    }
+    .to-top-btn.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .to-top-btn:hover { background: var(--emerald-dark); }
+    .to-top-btn:active { transform: scale(0.95); }
   </style>
 </head>
 <body>
@@ -420,16 +452,18 @@
       <span class="pill dark">Універсальна мова права й фінансів · UA ↔ EU / UK</span>
       <h2>Працює і в Києві, і в університетах Європи чи Британії</h2>
       <p style="margin:0 0 10px;">Навіть у сильних закордонних ліцеях та університетах дітей рідко вчать прикладному договірному імунітету: як не втратити депозит за студентську кімнату, не потрапити під автоподовження спортзалу чи блокування європейського рахунку за фінмоніторингом. Серія «Золотий Сувій» спирається на міжнародні принципи фінансів (МСФЗ) і права, які діють по обидва боки кордону:</p>
-      <div>
-        <span class="en-pill">Offer &amp; Acceptance</span>
-        <span class="en-pill">Estoppel</span>
-        <span class="en-pill">Contra Proferentem</span>
-        <span class="en-pill">Cooling-off 14 днів (EU/UA)</span>
-        <span class="en-pill">Chargeback 120 днів</span>
-        <span class="en-pill">Bailment &amp; Fiduciary Duty</span>
-        <span class="en-pill">AML / Money Mule Protection</span>
-        <span class="en-pill">IFRS Balance &amp; Cash Flow</span>
+      <p style="margin:0 0 6px; font-size:0.83rem; color:#2B546E;"><strong>Натисніть на будь-який термін, щоб побачити просте пояснення й книгу серії:</strong></p>
+      <div class="en-pills-wrap" role="tablist" aria-label="Міжнародні принципи права й фінансів">
+        <button type="button" class="en-pill" data-term="offer" onclick="toggleEnTerm('offer', this)">Offer &amp; Acceptance ▾</button>
+        <button type="button" class="en-pill" data-term="estoppel" onclick="toggleEnTerm('estoppel', this)">Estoppel ▾</button>
+        <button type="button" class="en-pill" data-term="contra" onclick="toggleEnTerm('contra', this)">Contra Proferentem ▾</button>
+        <button type="button" class="en-pill" data-term="cooling" onclick="toggleEnTerm('cooling', this)">Cooling-off 14 днів (EU/UA) ▾</button>
+        <button type="button" class="en-pill" data-term="chargeback" onclick="toggleEnTerm('chargeback', this)">Chargeback 120 днів ▾</button>
+        <button type="button" class="en-pill" data-term="bailment" onclick="toggleEnTerm('bailment', this)">Bailment &amp; Fiduciary Duty ▾</button>
+        <button type="button" class="en-pill" data-term="aml" onclick="toggleEnTerm('aml', this)">AML / Money Mule Protection ▾</button>
+        <button type="button" class="en-pill" data-term="ifrs" onclick="toggleEnTerm('ifrs', this)">IFRS Balance &amp; Cash Flow ▾</button>
       </div>
+      <div id="enTermCard" class="en-term-card" aria-live="polite"></div>
     </section>
 
     <!-- VISUAL ROUTE MAP -->
@@ -544,6 +578,8 @@
     Видання мають освітньо-пізнавальний характер і не замінюють індивідуальної консультації адвоката чи юриста. Кожна книга працює самодостатньо на папері.
     <nav class="house-corridor no-print" aria-label="Коридори будинку Золотого Сувою"><span class="cur-door">📚 Вітрина (13 книг + 8 зошитів)</span><span class="sep">·</span><a href="https://zolotyjsuvij.github.io/demo/">🎭 Демо для батьків</a><span class="sep">·</span><a href="https://zolotyjsuvij.github.io/lab/">🧪 Лабораторія рішень</a><span class="sep">·</span><a href="https://zolotyjsuvij.github.io/vchytel/">🎓 Закладка для вчителя</a></nav>
   </footer>
+
+  <button type="button" id="toTopBtn" class="to-top-btn no-print" onclick="scrollToTopSmooth()" aria-label="Повернутися вгору" title="Повернутися вгору">↑</button>
 
   <script src="catalog.js"></script>
   <script>
@@ -754,6 +790,101 @@
     }
 
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeTeaser(); });
+
+    // INTERACTIVE GLOBAL TERMS (UA <-> EU / UK)
+    const EN_TERMS = {
+      offer: {
+        title: "Offer & Acceptance · Оферта й Акцепт",
+        uaEu: "Угода народжується лише з чіткої пропозиції та ясної добровільної згоди. Мовчання саме по собі не є згодою — ні в Києві (ст. 638–642 ЦКУ), ні в судах Європи й Британії.",
+        book: "«Правила чесних угод» (6–10) · «Вартові чесних слів» (Д1)",
+        filter: "6_10"
+      },
+      estoppel: {
+        title: "Estoppel · Заборона суперечливої поведінки",
+        uaEu: "Не можна «перевзуватися в повітрі»: якщо вчора замовник або продавець письмово схвалив роботу чи пообіцяв обмін, сьогодні він не може заперечувати власні слова (ст. 3 ЦКУ та міжнародна доктрина Estoppel).",
+        book: "«Вартові чесних слів» (Д5) · «Факти і строки» (14–16)",
+        filter: "10_13"
+      },
+      contra: {
+        title: "Contra Proferentem · Тлумачення на користь слабшої сторони",
+        uaEu: "Усі нечіткі, двозначні або заховані у дрібному шрифті пункти стандартного договору тлумачаться ПРОТИ компанії, яка склала бланк (ч. 8 ст. 18 ЗУ № 1023-XII та європейське споживче право).",
+        book: "«Вартові чесних слів» (Д1–Д2) · «Факти і строки»",
+        filter: "10_13"
+      },
+      cooling: {
+        title: "Cooling-off Period · 14 днів на повернення (EU / UA)",
+        uaEu: "Право обміняти або повернути належний товар/онлайн-покупку протягом 14 днів (ст. 9 ЗУ № 1023-XII в Україні та Директива 2011/83/ЄС у Європі). Для бракованого товару діють ще сильніші гарантійні права (ст. 8).",
+        book: "«Правила чесних угод» · «Факти і строки» (Д1–Д5)",
+        filter: "6_10"
+      },
+      chargeback: {
+        title: "Chargeback (до 120 днів) · Повернення карткового платежу",
+        uaEu: "Міжнародний механізм Visa/Mastercard для оскарження оплати товару чи прихованої підписки через свій банк. Критична межа: НЕ працює для добровільних P2P-переказів на особисту картку чи криптопереказів!",
+        book: "«Факти і строки» (14–16) · «Перший щит»",
+        filter: "14_16"
+      },
+      bailment: {
+        title: "Bailment & Fiduciary Duty · Зберігання й Обов’язок лояльності",
+        uaEu: "Чужу річ на зберіганні не можна міняти чи продавати, а спільні або довірені кошти заборонено змішувати з особистою кишенею. Фундамент для студентської оренди, довіреностей і партнерств у всьому світі.",
+        book: "Том 4: «Код Скляного Сейфа» · «Таємниця Трьох Ключів» · «Архітектори Довіри»",
+        filter: "17_plus"
+      },
+      aml: {
+        title: "AML / Money Mule Protection · Антидроп і фінмоніторинг",
+        uaEu: "Переказ чужих сумнівних коштів через власну картку за «легкі 2 000 грн» веде до блокування рахунків, стягнення коштів (ст. 1212 ЦКУ), ст. 209 ККУ з 16 р., а в Британії — до маркера CIFAS на 6 років і проблем із візою.",
+        book: "«Факти і строки» (Д3) · «Перший щит» (Том 4)",
+        filter: "14_16"
+      },
+      ifrs: {
+        title: "IFRS Balance & Cash Flow · Міжнародні стандарти фінансів (МСФЗ)",
+        uaEu: "Рівняння Активи = Зобов’язання + Капітал, різниця між касою й прибутком, касовий розрив, реальна ставка (EIR), інфляція та амортизація — єдина мова фінансів від пекарні до міжнародного університету.",
+        book: "Том 3 «Таємниця Залізних Терезів» + 6 робочих зошитів (А1–Б3)",
+        filter: "workbooks"
+      }
+    };
+
+    let activeEnTerm = null;
+    function toggleEnTerm(key, btn) {
+      const box = document.getElementById("enTermCard");
+      if (activeEnTerm === key) {
+        activeEnTerm = null;
+        box.classList.remove("open");
+        document.querySelectorAll(".en-pill").forEach(b => b.classList.remove("active"));
+        return;
+      }
+      activeEnTerm = key;
+      document.querySelectorAll(".en-pill").forEach(b => b.classList.toggle("active", b.getAttribute("data-term") === key));
+      const t = EN_TERMS[key];
+      box.innerHTML = `
+        <div class="en-term-head">
+          <strong>🌍 ${t.title}</strong>
+          <button type="button" class="close-x" onclick="closeEnTerm()" aria-label="Закрити">✕</button>
+        </div>
+        <p style="margin:0;">${t.uaEu}</p>
+        <div class="en-term-foot">
+          <span><strong>📚 Де в серії:</strong> ${t.book}</span>
+          <button type="button" class="btn sm" onclick="jumpFilter('${t.filter}')">Показати в каталозі ↓</button>
+        </div>
+      `;
+      box.classList.add("open");
+    }
+    function closeEnTerm() {
+      activeEnTerm = null;
+      document.getElementById("enTermCard").classList.remove("open");
+      document.querySelectorAll(".en-pill").forEach(b => b.classList.remove("active"));
+    }
+
+    // FLOATING SCROLL-TO-TOP BUTTON
+    function scrollToTopSmooth() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function toggleToTopBtn() {
+      const btn = document.getElementById("toTopBtn");
+      if (btn) btn.classList.toggle("show", window.scrollY > 320);
+    }
+    window.addEventListener("scroll", toggleToTopBtn, { passive: true });
+    toggleToTopBtn();
+
     setCompassStage(1);
     renderCatalog();
   </script>
