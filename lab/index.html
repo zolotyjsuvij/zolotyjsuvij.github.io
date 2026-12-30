@@ -215,6 +215,21 @@
     .house-corridor a:hover { color: var(--bronze); border-bottom-color: var(--bronze); }
     .house-corridor .cur-door { color: var(--bronze); font-weight: 700; }
     .house-corridor .sep { color: #C5B38E; }
+
+    /* FLOATING SCROLL-TO-TOP BUTTON */
+    .to-top-btn {
+      position: fixed; right: 16px; bottom: 20px; z-index: 88;
+      width: 46px; height: 46px; border-radius: 50%;
+      border: 2px solid var(--gold); background: var(--emerald); color: #FFFDF7;
+      font-family: Georgia, serif; font-size: 1.28rem; font-weight: 700; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 0 6px 18px rgba(19, 53, 40, 0.28);
+      opacity: 0; pointer-events: none; transform: translateY(14px);
+      transition: opacity 0.22s ease, transform 0.22s ease, background 0.16s ease;
+    }
+    .to-top-btn.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .to-top-btn:hover { background: var(--emerald-dark); }
+    .to-top-btn:active { transform: scale(0.95); }
   </style>
 </head>
 <body>
@@ -325,6 +340,8 @@
     Лабораторія має освітньо-пізнавальний характер і не замінює консультації адвоката чи юриста. Увесь прогрес зберігається лише локально у вашому браузері.
     <nav class="house-corridor no-print" aria-label="Коридори будинку Золотого Сувою"><a href="https://zolotyjsuvij.github.io/">📚 Вітрина (13 книг + 8 зошитів)</a><span class="sep">·</span><a href="https://zolotyjsuvij.github.io/demo/">🎭 Демо для батьків</a><span class="sep">·</span><span class="cur-door">🧪 Лабораторія рішень</span><span class="sep">·</span><a href="https://zolotyjsuvij.github.io/vchytel/">🎓 Закладка для вчителя</a></nav>
   </footer>
+
+  <button type="button" id="toTopBtn" class="to-top-btn no-print" onclick="scrollToTopSmooth()" aria-label="Повернутися вгору" title="Повернутися вгору">↑</button>
 
   <script>
     // Вставте сюди URL вашого Google Apps Script (з файлу feedback_script.txt):
@@ -699,6 +716,18 @@
         st.innerHTML = `<strong>Записку збережено!</strong> Щоб поспілкуватися особисто, напишіть автору в <a href="https://www.instagram.com/ksunjka3/" target="_blank" rel="noopener">Instagram @ksunjka3</a>.`;
       }
     }
+
+
+    // FLOATING SCROLL-TO-TOP BUTTON
+    function scrollToTopSmooth() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function toggleToTopBtn() {
+      const btn = document.getElementById("toTopBtn");
+      if (btn) btn.classList.toggle("show", window.scrollY > 320);
+    }
+    window.addEventListener("scroll", toggleToTopBtn, { passive: true });
+    toggleToTopBtn();
 
     initBackpackUI();
     renderStrip();
