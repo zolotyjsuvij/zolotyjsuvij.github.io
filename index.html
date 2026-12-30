@@ -53,9 +53,16 @@
       display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-bottom: 20px;
     }
     .stat-chip {
-      background: rgba(255,255,255,0.1); border: 1px solid rgba(201,154,75,0.45);
-      border-radius: 999px; padding: 5px 14px; font-size: 0.83rem; color: #F7E8C7;
+      font-family: Georgia, serif; display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(255,255,255,0.11); border: 1px solid rgba(201,154,75,0.58);
+      border-radius: 999px; padding: 6px 14px; font-size: 0.83rem; color: #F7E8C7;
+      text-decoration: none; cursor: pointer; transition: all 0.16s ease;
     }
+    .stat-chip:hover, .stat-chip:focus-visible {
+      background: rgba(201,154,75,0.28); border-color: #F4D89B; color: #FFFDF7;
+      transform: translateY(-1px); outline: none;
+    }
+    .stat-chip:active { transform: translateY(0); }
     .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
     /* BUTTONS */
@@ -75,6 +82,7 @@
     /* LAYOUT */
     .container { max-width: 1120px; margin: 24px auto 56px; padding: 0 16px; }
     .section-card {
+      scroll-margin-top: 16px;
       background: var(--white); border: 1.5px solid var(--gold); border-radius: var(--radius);
       padding: 22px 24px; margin-bottom: 24px; box-shadow: var(--shadow);
     }
@@ -143,6 +151,7 @@
 
     /* FILTER & CATALOG */
     .filter-panel {
+      scroll-margin-top: 16px;
       background: var(--white); border: 1.5px solid var(--gold); border-radius: var(--radius);
       padding: 16px 18px; margin-bottom: 18px; box-shadow: var(--shadow);
     }
@@ -313,6 +322,19 @@
     }
     .sr-sep { font-size: 0; color: transparent; }
     .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+
+    .house-corridor {
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 12px;
+      margin-top: 12px; padding-top: 10px; border-top: 1px dashed #DFCFA9;
+      font-size: 0.81rem;
+    }
+    .house-corridor a {
+      color: var(--emerald); text-decoration: none; font-weight: 700;
+      border-bottom: 1px dashed transparent; padding-bottom: 1px;
+    }
+    .house-corridor a:hover { color: var(--bronze); border-bottom-color: var(--bronze); }
+    .house-corridor .cur-door { color: var(--bronze); font-weight: 700; }
+    .house-corridor .sep { color: #C5B38E; }
   </style>
 </head>
 <body>
@@ -321,11 +343,11 @@
     <div class="hero-badge">Сімейна освітньо-правова серія «Золотий Сувій» · © ДАРІКСАНВІКІ</div>
     <h1>Ваша дитина виросте. Питання лише — з яким щитом у руках.</h1>
     <p class="hero-lead">Казки, вірші, детективні розслідування й підліткові практикуми, які не змушують зубрити статті — вони вчать мислити стратегічно, бачити дрібний шрифт, рахувати гроші й захищати свої кордони без крику та страху.</p>
-    <div class="hero-stats">
-      <span class="stat-chip">📚 13 книг (від 3,5 до 99 років)</span>
-      <span class="stat-chip">📝 8 робочих зошитів</span>
-      <span class="stat-chip">🛡️ Етика: «Щит, а не пастка»</span>
-      <span class="stat-chip">🌍 Працює в Україні, ЄС та світі</span>
+    <div class="hero-stats" role="navigation" aria-label="Швидкі переходи по сторінці">
+      <button type="button" class="stat-chip" onclick="jumpFilter('all')">📚 13 книг (від 3,5 до 99 років) ↓</button>
+      <button type="button" class="stat-chip" onclick="jumpFilter('workbooks')">📝 8 робочих зошитів ↓</button>
+      <a class="stat-chip" href="#pillarsSection">🛡️ Етика: «Щит, а не пастка» ↓</a>
+      <a class="stat-chip" href="#globalSection">🌍 Працює в Україні, ЄС та світі ↓</a>
     </div>
     <div class="hero-cta">
       <a class="btn bronze" href="https://zolotyjsuvij.github.io/demo/" target="_blank" rel="noopener">🎮 Подивіться, як це працює (Демо-місток)</a>
@@ -394,7 +416,7 @@
     </section>
 
     <!-- 3. INTERNATIONAL RELEVANCE (FOR FAMILIES IN UKRAINE & ABROAD) -->
-    <section class="section-card blue">
+    <section id="globalSection" class="section-card blue">
       <span class="pill dark">Універсальна мова права й фінансів · UA ↔ EU / UK</span>
       <h2>Працює і в Києві, і в університетах Європи чи Британії</h2>
       <p style="margin:0 0 10px;">Навіть у сильних закордонних ліцеях та університетах дітей рідко вчать прикладному договірному імунітету: як не втратити депозит за студентську кімнату, не потрапити під автоподовження спортзалу чи блокування європейського рахунку за фінмоніторингом. Серія «Золотий Сувій» спирається на міжнародні принципи фінансів (МСФЗ) і права, які діють по обидва боки кордону:</p>
@@ -452,7 +474,7 @@
     </div>
 
     <!-- 5. THREE PILLARS -->
-    <section class="section-card mint">
+    <section id="pillarsSection" class="section-card mint">
       <h2>Три опори серії «Золотий Сувій»</h2>
       <div class="grid-3">
         <div class="mini-box" style="background:var(--white);">
@@ -519,8 +541,8 @@
 
   <footer>
     <strong>Сімейна освітньо-правова серія «Золотий Сувій» · Авторська методика © ДАРІКСАНВІКІ, 2027</strong><br>
-    Видання мають освітньо-пізнавальний характер і не замінюють індивідуальної консультації адвоката чи юриста. Кожна книга працює самодостатньо на папері.<br>
-    <a class="teacher-bookmark" href="https://zolotyjsuvij.github.io/vchytel/">🎓 Окрема методична закладка для вчителів, ліцеїв і шкіл →</a>
+    Видання мають освітньо-пізнавальний характер і не замінюють індивідуальної консультації адвоката чи юриста. Кожна книга працює самодостатньо на папері.
+    <nav class="house-corridor no-print" aria-label="Коридори будинку Золотого Сувою"><span class="cur-door">📚 Вітрина (13 книг + 8 зошитів)</span><span class="sep">·</span><a href="https://zolotyjsuvij.github.io/demo/">🎭 Демо для батьків</a><span class="sep">·</span><a href="https://zolotyjsuvij.github.io/lab/">🧪 Лабораторія рішень</a><span class="sep">·</span><a href="https://zolotyjsuvij.github.io/vchytel/">🎓 Закладка для вчителя</a></nav>
   </footer>
 
   <script src="catalog.js"></script>
