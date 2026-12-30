@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Сімейна освітньо-правова серія «Золотий Сувій» (© ДАРІКСАНВІКІ): 13 ілюстрованих книг та 8 робочих зошитів для дітей 3,5–16+ років і дорослих. Чесні угоди, математика грошей, спокій у документах." />
-  <title>Сімейна освітньо-правова серія «Золотий Сувій» · Вітрина-навігатор</title>
+  <meta name="description" content="Сімейна освітньо-правова серія «Золотий Сувій» (© ДАРІКСАНВІКІ): 13 ілюстрованих книг та 8 робочих зошитів для дітей 3,5–16+ років і дорослих. Чесні угоди, математика грошей, критичне мислення та гідний захист в Україні й за кордоном." />
+  <title>Сімейна серія «Золотий Сувій» · Щит спокою і чесних рішень від 3,5 до 99 років</title>
   <style>
     :root {
       --emerald: #1E4D3B;
@@ -14,46 +14,54 @@
       --gold-soft: #F4E7C8;
       --parchment: #FDF8EC;
       --mint: #F2F7F4;
+      --blue-bg: #EDF4F9;
+      --blue-border: #3B6E8C;
       --white: #FFFFFF;
       --ink: #1F2622;
       --muted: #56635C;
       --ok-bg: #E7F5ED; --ok-border: #2C7A4E; --ok-text: #164C2E;
+      --warn-bg: #FEF6E3; --warn-border: #C99A4B; --warn-text: #7A4E10;
       --err-bg: #FDECEC; --err-border: #C53030; --err-text: #861C1C;
       --radius: 15px;
       --shadow: 0 7px 22px rgba(30, 77, 59, 0.08);
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0; font-family: Georgia, "Times New Roman", serif;
-      background: var(--parchment); color: var(--ink); line-height: 1.6;
+      background: var(--parchment); color: var(--ink); line-height: 1.63;
     }
 
     /* HERO */
     .hero {
-      background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 60%, #266049 100%);
-      color: var(--parchment); padding: 36px 18px 30px; text-align: center;
+      background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 58%, #266049 100%);
+      color: var(--parchment); padding: 40px 18px 34px; text-align: center;
       border-bottom: 4px solid var(--gold);
     }
     .hero-badge {
-      display: inline-block; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
-      color: #F4D89B; border: 1px solid rgba(201,154,75,0.6); padding: 4px 14px; border-radius: 999px; margin-bottom: 12px;
+      display: inline-block; font-size: 0.77rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #F4D89B; border: 1px solid rgba(201,154,75,0.6); padding: 4px 14px; border-radius: 999px; margin-bottom: 14px;
     }
-    .hero h1 { margin: 0 0 10px; font-size: clamp(1.6rem, 4vw, 2.35rem); color: #FFFDF7; line-height: 1.22; }
-    .hero p { margin: 0 auto 18px; max-width: 780px; font-size: 1rem; color: #DFEFE7; }
-
+    .hero h1 {
+      margin: 0 auto 12px; max-width: 820px;
+      font-size: clamp(1.65rem, 4.4vw, 2.5rem); color: #FFFDF7; line-height: 1.2;
+    }
+    .hero-lead {
+      margin: 0 auto 20px; max-width: 760px; font-size: 1.03rem; color: #DFEFE7;
+    }
     .hero-stats {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-bottom: 20px;
     }
     .stat-chip {
       background: rgba(255,255,255,0.1); border: 1px solid rgba(201,154,75,0.45);
-      border-radius: 999px; padding: 5px 14px; font-size: 0.84rem; color: #F7E8C7;
+      border-radius: 999px; padding: 5px 14px; font-size: 0.83rem; color: #F7E8C7;
     }
     .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
     /* BUTTONS */
     .btn {
       font-family: Georgia, serif; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px 18px; border-radius: 10px; border: 1.5px solid var(--gold);
+      padding: 11px 18px; border-radius: 10px; border: 1.5px solid var(--gold);
       background: var(--emerald); color: var(--parchment); font-weight: 700; font-size: 0.9rem;
       text-decoration: none; cursor: pointer; transition: all 0.16s ease;
     }
@@ -64,17 +72,84 @@
     .btn.light:hover { background: var(--gold-soft); }
     .btn.sm { padding: 8px 13px; font-size: 0.83rem; }
 
-    /* CONTAINER & FILTERS */
+    /* LAYOUT */
     .container { max-width: 1120px; margin: 24px auto 56px; padding: 0 16px; }
+    .section-card {
+      background: var(--white); border: 1.5px solid var(--gold); border-radius: var(--radius);
+      padding: 22px 24px; margin-bottom: 24px; box-shadow: var(--shadow);
+    }
+    .section-card.warm { background: #FFFBF0; }
+    .section-card.mint { background: var(--mint); }
+    .section-card.blue { background: var(--blue-bg); border-color: var(--blue-border); }
+    .section-card h2 { margin: 0 0 8px; color: var(--emerald); font-size: clamp(1.22rem, 3vw, 1.5rem); line-height: 1.28; }
+    .pill {
+      display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 3px 11px; border-radius: 999px;
+      background: var(--mint); color: var(--emerald); border: 1px solid var(--gold); margin-bottom: 8px;
+    }
+    .pill.bronze { background: var(--warn-bg); color: var(--bronze); }
+    .pill.dark { background: var(--emerald); color: var(--parchment); border-color: var(--emerald); }
 
+    /* AGE COMPASS SLIDER + JOURNEY */
+    .compass-controls {
+      background: var(--parchment); border: 1.5px solid #DFCFA9; border-radius: 13px;
+      padding: 16px 18px; margin: 14px 0 16px;
+    }
+    .slider-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;
+    }
+    .age-readout {
+      font-size: 1.05rem; font-weight: 700; color: var(--emerald);
+      background: var(--white); border: 1.5px solid var(--gold); padding: 4px 14px; border-radius: 999px;
+    }
+    input[type="range"].age-range {
+      width: 100%; accent-color: var(--emerald); cursor: pointer; height: 8px;
+    }
+    .age-ticks {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px;
+    }
+    .tick-btn {
+      font-family: Georgia, serif; font-size: 0.8rem; font-weight: 700; padding: 7px 6px;
+      border-radius: 9px; border: 1.5px solid #D5C39A; background: var(--white); color: var(--emerald);
+      cursor: pointer; text-align: center; transition: all 0.15s;
+    }
+    .tick-btn.active { background: var(--emerald); color: var(--parchment); border-color: var(--emerald); }
+
+    .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+    .ba-box { border-radius: 12px; padding: 15px 17px; font-size: 0.92rem; }
+    .ba-before { background: var(--warn-bg); border-left: 4px solid var(--bronze); color: #5C3B0B; }
+    .ba-after { background: var(--ok-bg); border-left: 4px solid var(--ok-border); color: var(--ok-text); }
+    .ba-box strong.ba-head { display: block; margin-bottom: 5px; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .skill-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+    .skill-tag {
+      font-size: 0.8rem; font-weight: 700; background: var(--mint); color: var(--emerald);
+      border: 1px solid #B5D2C3; border-radius: 999px; padding: 4px 11px;
+    }
+    .compass-foot {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      padding-top: 12px; border-top: 1px dashed #DFCFA9; margin-top: 10px; font-size: 0.9rem;
+    }
+
+    /* 3 MIRRORS & GLOBAL GRID */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 12px; }
+    .mini-box {
+      background: var(--parchment); border: 1px solid #DFCFA9; border-radius: 12px; padding: 15px 16px; font-size: 0.91rem;
+    }
+    .mini-box strong { display: block; color: var(--emerald); margin-bottom: 5px; font-size: 0.98rem; }
+    .en-pill {
+      display: inline-block; font-size: 0.75rem; font-weight: 700; color: #1E445A;
+      background: var(--white); border: 1px solid var(--blue-border); border-radius: 999px;
+      padding: 2px 9px; margin: 3px 3px 0 0;
+    }
+
+    /* FILTER & CATALOG */
     .filter-panel {
       background: var(--white); border: 1.5px solid var(--gold); border-radius: var(--radius);
-      padding: 16px 18px; margin-bottom: 22px; box-shadow: var(--shadow);
+      padding: 16px 18px; margin-bottom: 18px; box-shadow: var(--shadow);
     }
     .filter-head {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;
     }
-    .filter-head h2 { margin: 0; color: var(--emerald); font-size: 1.15rem; }
+    .filter-head h2 { margin: 0; color: var(--emerald); font-size: 1.18rem; }
     .search-box {
       font-family: Georgia, serif; padding: 8px 12px; border: 1.5px solid #CBB88F;
       border-radius: 10px; background: var(--parchment); font-size: 0.9rem; min-width: 220px; flex: 0 1 280px;
@@ -88,17 +163,14 @@
     .f-btn:hover { background: var(--mint); }
     .f-btn.active { background: var(--emerald); color: var(--parchment); border-color: var(--emerald); }
 
-    /* CATALOG GRID */
-    .catalog-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px;
-    }
+    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; margin-bottom: 24px; }
     .item-card {
       background: var(--white); border: 1.5px solid var(--gold); border-radius: var(--radius);
       padding: 18px 20px; box-shadow: var(--shadow);
       display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-      transition: transform 0.18s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .item-card:hover { transform: translateY(-2px); }
+    .item-card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(30,77,59,0.12); }
     .item-card.workbook { background: var(--mint); border-style: dashed; }
 
     .card-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; align-items: center; }
@@ -151,74 +223,189 @@
     .t-fb.ok { background: var(--ok-bg); color: var(--ok-text); border: 1.5px solid var(--ok-border); }
     .t-fb.err { background: var(--err-bg); color: var(--err-text); border: 1.5px solid var(--err-border); }
 
-    /* PHILOSOPHY BAND */
-    .pillars {
-      margin-top: 28px; background: var(--white); border: 1.5px solid var(--gold);
-      border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow);
+    /* QUIET FEEDBACK BOX */
+    details.quiet-box {
+      background: #FFFDF8; border: 1.5px solid #DFCFA9; border-radius: var(--radius);
+      padding: 14px 18px; margin-top: 22px;
     }
-    .pillars h2 { margin: 0 0 10px; color: var(--emerald); font-size: 1.25rem; }
-    .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-    .pillar-box { background: var(--parchment); border: 1px solid #DFCFA9; border-radius: 11px; padding: 13px; }
-    .pillar-box strong { display: block; color: var(--emerald); margin-bottom: 4px; }
+    details.quiet-box summary {
+      cursor: pointer; font-weight: 700; color: var(--emerald); font-size: 0.95rem;
+      list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    details.quiet-box summary::-webkit-details-marker { display: none; }
+    .topic-bar { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+    .topic-btn {
+      font-family: Georgia, serif; font-size: 0.82rem; padding: 6px 12px; border-radius: 999px;
+      border: 1.5px solid var(--gold); background: var(--parchment); color: var(--emerald);
+      cursor: pointer; font-weight: 700;
+    }
+    .topic-btn.active { background: var(--emerald); color: var(--parchment); border-color: var(--emerald); }
+    .field { display: flex; flex-direction: column; gap: 5px; margin: 10px 0; }
+    .field label { font-size: 0.84rem; font-weight: 700; color: var(--emerald); }
+    .field input, .field textarea {
+      font-family: Georgia, serif; padding: 9px 11px; border: 1.5px solid #CBB88F;
+      border-radius: 9px; background: var(--parchment); font-size: 0.91rem; color: var(--ink);
+    }
 
     footer {
-      text-align: center; padding: 22px 16px 36px; font-size: 0.84rem; color: var(--muted);
+      text-align: center; padding: 24px 16px 38px; font-size: 0.84rem; color: var(--muted);
       border-top: 1px solid #DFD2B5; max-width: 1120px; margin: 0 auto;
+    }
+    .teacher-bookmark {
+      display: inline-block; margin-top: 10px; font-size: 0.82rem; color: var(--emerald);
+      text-decoration: none; border-bottom: 1px dashed var(--gold); padding-bottom: 2px;
+    }
+    .teacher-bookmark:hover { color: var(--bronze); border-bottom-color: var(--bronze); }
+
+    @media (max-width: 720px) {
+      .ba-grid { grid-template-columns: 1fr; }
+      .age-ticks { grid-template-columns: repeat(2, 1fr); }
+      .section-card { padding: 17px; }
     }
   </style>
 </head>
 <body>
 
   <header class="hero">
-    <div class="hero-badge">Авторська освітньо-правова методика · © ДАРІКСАНВІКІ, 2026</div>
-    <h1>Сімейна серія «Золотий Сувій»</h1>
-    <p>Єдина екосистема дорослішання від 3,5 до 99 років: казки, вірші, детективні розслідування й підліткові практикуми, які вчать спокою, чесних угод, математики грошей та гідного захисту власних кордонів.</p>
+    <div class="hero-badge">Сімейна освітньо-правова серія «Золотий Сувій» · © ДАРІКСАНВІКІ</div>
+    <h1>Ваша дитина виросте. Питання лише — з яким щитом у руках.</h1>
+    <p class="hero-lead">Казки, вірші, детективні розслідування й підліткові практикуми, які не змушують зубрити статті — вони вчать мислити стратегічно, бачити дрібний шрифт, рахувати гроші й захищати свої кордони без крику та страху.</p>
     <div class="hero-stats">
-      <span class="stat-chip">📚 13 готових книг (Томи 1–4 · Д1–Д7 · Спецкнига А)</span>
+      <span class="stat-chip">📚 13 книг (від 3,5 до 99 років)</span>
       <span class="stat-chip">📝 8 робочих зошитів</span>
-      <span class="stat-chip">🛡️ Подвійне дно: Дитина + Дорослий</span>
+      <span class="stat-chip">🛡️ Етика: «Щит, а не пастка»</span>
+      <span class="stat-chip">🌍 Працює в Україні, ЄС та світі</span>
     </div>
     <div class="hero-cta">
-      <a class="btn bronze" href="https://zolotyjsuvij.github.io/demo/" target="_blank" rel="noopener">🎮 Відкрити безкоштовне демо</a>
-      <a class="btn light" href="https://www.instagram.com/ksunjka3/" target="_blank" rel="noopener">📩 Замовити / дізнатися про наклад</a>
+      <a class="btn bronze" href="https://zolotyjsuvij.github.io/demo/" target="_blank" rel="noopener">🎮 Подивіться, як це працює (Демо-місток)</a>
+      <a class="btn light" href="#catalogSection">📚 Обрати книгу за віком</a>
+      <a class="btn" href="https://www.instagram.com/ksunjka3/" target="_blank" rel="noopener">📩 Запитати про наклад</a>
     </div>
   </header>
 
   <main class="container">
-    <section class="filter-panel">
+
+    <!-- 1. INTERACTIVE AGE COMPASS & JOURNEY TIMELINE -->
+    <section class="section-card warm">
+      <span class="pill bronze">Подорож вашої дитини · Оберіть її вік сьогодні</span>
+      <h2>Що реально змінюється в житті родини на кожному етапі</h2>
+      <p style="margin:0;">Не потрібно починати з найпершої книги, якщо вашій дитині вже 11 або 15 років. Пересуньте повзунок на вік вашої дитини й подивіться, який саме життєвий компас вона здобуває на цій сходинці:</p>
+
+      <div class="compass-controls">
+        <div class="slider-top">
+          <label for="ageRange" style="font-weight:700; color:var(--emerald);">Вік читача:</label>
+          <span id="ageReadout" class="age-readout">📖 6–10 років · Місто Чесних Угод</span>
+        </div>
+        <input id="ageRange" class="age-range" type="range" min="0" max="4" step="1" value="1" oninput="setCompassStage(Number(this.value))" />
+        <div class="age-ticks" role="tablist" aria-label="Сходинки віку">
+          <button type="button" class="tick-btn" onclick="setCompassStage(0)">🌱 3,5–5 р.</button>
+          <button type="button" class="tick-btn active" onclick="setCompassStage(1)">📖 6–10 р.</button>
+          <button type="button" class="tick-btn" onclick="setCompassStage(2)">🧭 10–13 р.</button>
+          <button type="button" class="tick-btn" onclick="setCompassStage(3)">⚡ 14–16 р.</button>
+          <button type="button" class="tick-btn" onclick="setCompassStage(4)">🏛️ 17+ / Дорослі</button>
+        </div>
+      </div>
+
+      <div id="compassBody"></div>
+    </section>
+
+    <!-- 2. THREE HONEST SITUATIONS SCHOOLS DON'T TEACH (ZERO FAKE REVIEWS!) -->
+    <section class="section-card">
+      <span class="pill">Чому ШІ не замінить цю звичку</span>
+      <h2>Три ситуації з реального життя, про які зазвичай мовчать у школі</h2>
+      <p style="margin:0;">Штучний інтелект за три секунди знайде номер будь-якої статті. Але в момент, коли на екрані блимає таймер або продавець тисне голосом, вирішує не пошуковик, а <strong>внутрішня опора й критичне мислення</strong>:</p>
+      <div class="grid-3">
+        <div class="mini-box">
+          <strong>1. «Пробна підписка за 1 грн» і «0% розстрочка»</strong>
+          На першій сторінці — приваблива цифра, а на шостій сторінці чи за прихованим посиланням — щомісячна комісія, страховка й +50% переплати. Серія привчає бачити реальну ціну ДО кліку.
+        </div>
+        <div class="mini-box">
+          <strong>2. «Скинь на особисту картку» і пастка дропа</strong>
+          У 2026 році підліткам щодня пропонують «2 000 грн за переказ через їхню картку». Книги дають холодний імунітет і чітку межу: картка й КЕП — продовження паспорта.
+        </div>
+        <div class="mini-box">
+          <strong>3. Сірий конверт, погрози чи помилка під тиском</strong>
+          Коли дорослі й підлітки ховають тривожний лист у шухляду або мовчать від сорому — втрати ростуть. Серія формує «місток довіри» в родині й спокійний алгоритм План А → План Б.
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERNATIONAL RELEVANCE (FOR FAMILIES IN UKRAINE & ABROAD) -->
+    <section class="section-card blue">
+      <span class="pill dark">Універсальна мова права й фінансів · UA ↔ EU / UK</span>
+      <h2>Працює і в Києві, і в університетах Європи чи Британії</h2>
+      <p style="margin:0 0 10px;">Навіть у сильних закордонних ліцеях та університетах дітей рідко вчать прикладному договірному імунітету: як не втратити депозит за студентську кімнату, не потрапити під автоподовження спортзалу чи блокування європейського рахунку за фінмоніторингом. Серія «Золотий Сувій» спирається на міжнародні принципи фінансів (МСФЗ) і права, які діють по обидва боки кордону:</p>
+      <div>
+        <span class="en-pill">Offer &amp; Acceptance</span>
+        <span class="en-pill">Estoppel</span>
+        <span class="en-pill">Contra Proferentem</span>
+        <span class="en-pill">Cooling-off 14 днів (EU/UA)</span>
+        <span class="en-pill">Chargeback 120 днів</span>
+        <span class="en-pill">Bailment &amp; Fiduciary Duty</span>
+        <span class="en-pill">AML / Money Mule Protection</span>
+        <span class="en-pill">IFRS Balance &amp; Cash Flow</span>
+      </div>
+    </section>
+
+    <!-- 4. FULL CATALOG SECTION (ALL 21 ITEMS) -->
+    <section id="catalogSection" class="filter-panel">
       <div class="filter-head">
-        <h2>Обери вік читача або формат (<span id="shownCount">21</span> позицій)</h2>
+        <h2>Обери книгу або робочий зошит (<span id="shownCount">21</span> позицій)</h2>
         <input id="searchInput" class="search-box" type="search" placeholder="Пошук за темою чи назвою..." oninput="renderCatalog()" />
       </div>
       <div class="age-filters" role="tablist" aria-label="Фільтр за віком">
-        <button class="f-btn active" onclick="setFilter('all', this)">Усі (21)</button>
-        <button class="f-btn" onclick="setFilter('3_5', this)">🌱 3,5–5 років</button>
-        <button class="f-btn" onclick="setFilter('6_10', this)">📖 6–10 років</button>
-        <button class="f-btn" onclick="setFilter('10_13', this)">🧭 10–13 років</button>
-        <button class="f-btn" onclick="setFilter('14_16', this)">⚡ 14–16 років</button>
-        <button class="f-btn" onclick="setFilter('17_plus', this)">🏛️ 17+ і дорослі</button>
-        <button class="f-btn" onclick="setFilter('workbooks', this)">📝 Робочі зошити (8)</button>
+        <button class="f-btn active" data-f="all" onclick="setFilter('all', this)">Усі (21)</button>
+        <button class="f-btn" data-f="3_5" onclick="setFilter('3_5', this)">🌱 3,5–5 років</button>
+        <button class="f-btn" data-f="6_10" onclick="setFilter('6_10', this)">📖 6–10 років</button>
+        <button class="f-btn" data-f="10_13" onclick="setFilter('10_13', this)">🧭 10–13 років</button>
+        <button class="f-btn" data-f="14_16" onclick="setFilter('14_16', this)">⚡ 14–16 років</button>
+        <button class="f-btn" data-f="17_plus" onclick="setFilter('17_plus', this)">🏛️ 17+ і дорослі</button>
+        <button class="f-btn" data-f="workbooks" onclick="setFilter('workbooks', this)">📝 Робочі зошити (8)</button>
       </div>
     </section>
 
     <section id="catalogGrid" class="catalog-grid" aria-live="polite"></section>
 
-    <section class="pillars">
+    <!-- 5. THREE PILLARS -->
+    <section class="section-card mint">
       <h2>Три опори серії «Золотий Сувій»</h2>
-      <div class="pillars-grid">
-        <div class="pillar-box">
+      <div class="grid-3">
+        <div class="mini-box" style="background:var(--white);">
           <strong>1. Мої кордони і До-віра</strong>
-          Мої кордони закінчуються там, де починаються кордони іншого. Знання правил — це щит для гідності, а не пастка проти слабшого.
+          Мої кордони закінчуються там, де починаються кордони іншого. До-віра — це кредит надії, який видається ДО дії, але поєднується з ясними правилами.
         </div>
-        <div class="pillar-box">
+        <div class="mini-box" style="background:var(--white);">
           <strong>2. Книга самодостатня на папері</strong>
-          Усі сюжети, ілюстрації, «Шукалки», словнички та опори для батьків працюють без смартфона. QR-тренажери — приємний інтерактивний бонус.
+          Усі сюжети, акварелі, «Шукалки», словнички та опори для батьків працюють без смартфона. QR-тренажери й парний Тандем — живий інтерактивний бонус.
         </div>
-        <div class="pillar-box">
-          <strong>3. Вчимося разом без страху</strong>
-          Дитина отримує життєву історію й простий алгоритм спокою, а дорослий поруч — чітку прикладну опору без сухих лекцій.
+        <div class="mini-box" style="background:var(--white);">
+          <strong>3. Вчимося в тандемі, без оцінок</strong>
+          Немає шкільних балів і «хто правий». Дитина складає власні рішення, а дорослий поруч стає безпечним тилом і свідком її росту.
         </div>
       </div>
+
+      <details class="quiet-box">
+        <summary>
+          <span>✉️ Тиха скринька для батьків (залишити враження, підказати життєву ситуацію або запитати про книгу)</span>
+          <span style="font-size:0.8rem; color:var(--muted); font-weight:400;">відкрити ↓</span>
+        </summary>
+        <p style="font-size:0.88rem; color:var(--muted); margin:10px 0;">Ми не публікуємо вигаданих відгуків. Якщо ваша родина вже читала книги або пройшла демо — поділіться чесною думкою. Без реєстрації й без обов’язкових полів.</p>
+        <div class="topic-bar">
+          <button type="button" class="topic-btn active" onclick="pickTopic('Враження родини', this)">💬 Враження</button>
+          <button type="button" class="topic-btn" onclick="pickTopic('Ідея ситуації для книг', this)">💡 Ідея ситуації</button>
+          <button type="button" class="topic-btn" onclick="pickTopic('Запитання про книги', this)">📚 Про книги</button>
+        </div>
+        <div class="field">
+          <label for="fbMsg">Ваша записка:</label>
+          <textarea id="fbMsg" rows="3" placeholder="Напишіть кількома словами..."></textarea>
+        </div>
+        <div class="field">
+          <label for="fbContact">Контакт, якщо потрібна відповідь (Instagram / Telegram / пошта — необов’язково):</label>
+          <input id="fbContact" placeholder="Можна залишити порожнім" />
+        </div>
+        <button type="button" class="btn sm" onclick="sendQuietNote()">Надіслати тиху записку</button>
+        <div id="fbStatus" class="t-fb"></div>
+      </details>
     </section>
   </main>
 
@@ -232,7 +419,7 @@
         </div>
         <button class="close-x" onclick="closeTeaser()" aria-label="Закрити">✕</button>
       </div>
-      <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">Унікальна пробна міні-задача (не повторює і не спойлерить сюжет самої книги):</p>
+      <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">Унікальна пробна міні-задача (не повторює і не спойлерить сюжет книги):</p>
       <p id="mQuestion" style="font-weight:700; color:var(--ink);"></p>
       <div id="mOpts"></div>
       <div id="mFeedback" class="t-fb"></div>
@@ -245,12 +432,88 @@
 
   <footer>
     <strong>Сімейна освітньо-правова серія «Золотий Сувій» · Авторська методика © ДАРІКСАНВІКІ, 2026</strong><br>
-    Видання мають освітньо-пізнавальний характер і не замінюють індивідуальної консультації адвоката чи юриста. QR-тренажери є бонусом: кожна книга працює повноцінно й без них.
+    Видання мають освітньо-пізнавальний характер і не замінюють індивідуальної консультації адвоката чи юриста. Кожна книга працює самодостатньо на папері.<br>
+    <a class="teacher-bookmark" href="https://zolotyjsuvij.github.io/vchytel/">🎓 Окрема методична закладка для вчителів, ліцеїв і шкіл →</a>
   </footer>
 
   <script src="catalog.js"></script>
   <script>
+    // Вставте URL вашого Google Apps Script (з feedback_script.txt), щоб отримувати записки у Google Таблицю:
+    const FEEDBACK_URL = "";
+    const PAGE_NAME = "Головна вітрина (zolotyjsuvij.github.io)";
+
+    const COMPASS_STAGES = [
+      {
+        label: "🌱 3,5–5 років · Перші стежки та гра",
+        filter: "3_5",
+        before: "Малюк не хоче віддавати іграшку друга, яку дали «до вечора», або губиться, коли на майданчику хтось забирає його річ чи квапить.",
+        after: "Через теплі віршики по складах і гру «Шукалка» дитина природно відчуває межу «моє / дали погратися», вміє зробити три спокійні вдихи й не поспішає на крик.",
+        skills: ["Три вдихи спокою", "Подарунок vs позичка", "Читання по складах і уважність"],
+        rec: "«Перші стежки Лісового Містечка» · «Віршовані літери» · «Віршована книга»"
+      },
+      {
+        label: "📖 6–10 років · Місто Чесних Угод",
+        filter: "6_10",
+        before: "Продавець ховає тріщину під наліпкою і каже: «У мене дрібним шрифтом написано — обміну немає!». Дитина розгублена, а дорослі витрачають нерви на крик.",
+        after: "Дитина вмикає Золоте Скельце: бере чек, розрізняє гарантію на брак і 14 днів на обмін справного товару, розуміє, що чесне правило захищає і покупця, і продавця.",
+        skills: ["Чек і прихований брак", "Мовчання ≠ згода", "Каса ≠ прибуток (Том 3)", "Запис ≠ ти сам"],
+        rec: "«Правила чесних угод: Казки 1–7» · «Це ти чи не ти?» · Том 3 + Зошит А1"
+      },
+      {
+        label: "🧭 10–13 років · Штаб Клубу Вартових",
+        filter: "10_13",
+        before: "Приходить тривожний лист із вимогою оплати за чужий період або анкета гуртка «Прошу приєднати до правил у закритій папці». Перший імпульс — сховати лист або підписати швидко.",
+        after: "Підліток перевіряє штемпель вручення на конверті (15 днів!), знаходить «9-ту сторінку» контракту, тримає спокійну дуель у 4 запитаннях і розуміє межу між щитом та пасткою.",
+        skills: ["Рентген бланка ДО підпису", "15 днів від штемпеля", "Сито доказів", "Етика чистих рук"],
+        rec: "«Вартові чесних слів» (Д1–Д7) · «Таємниця Трьох Ключів» · Зошити Б1–Б3"
+      },
+      {
+        label: "⚡ 14–16 років · Перша самостійність (UA та за кордоном)",
+        filter: "14_16",
+        before: "«0% розстрочка» з прихованою переплатою +51%, переказ шахраю на особисту картку (де не працює chargeback) або вербування в «дропи» за «легкі 2 000 грн».",
+        after: "Підліток перегортає на 6-ту сторінку договору, розпізнає пастку Money Mule, знає межу chargeback (120 днів) і має готову фразу дзвінка дорослому без сорому.",
+        skills: ["Антидроп-Щит і AML", "Реальна ціна кредиту", "5 рядків ТЗ на фриланс", "Студентський захист у ЄС/UK"],
+        rec: "«Факти і строки сильніші за гучний голос» · «Перший щит»"
+      },
+      {
+        label: "🏛️ 17+ і дорослі · Архітектори Довіри",
+        filter: "17_plus",
+        before: "Партнерство «на чесному слові», довіреність без дати або без межі повноважень, змішана каса й втрата контролю над активами чи сімейними справами.",
+        after: "Чітка архітектура представництва, довіреностей, ескроу, збереження активів і міжнародного Атласу трастів із Redline-аудитом та 69 термінами EN–UA.",
+        skills: ["Redline-аудит угод", "Довіреність і скасування", "Ескроу та окрема каса", "Атлас 10 трастів"],
+        rec: "«Архітектори Довіри» (4 частини) · «Це ти чи не ти?»"
+      }
+    ];
+
     let currentFilter = "all";
+    let currentTopic = "Враження родини";
+
+    function setCompassStage(idx) {
+      const st = COMPASS_STAGES[idx];
+      document.getElementById("ageRange").value = idx;
+      document.getElementById("ageReadout").textContent = st.label;
+      document.querySelectorAll(".tick-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      document.getElementById("compassBody").innerHTML = `
+        <div class="ba-grid">
+          <div class="ba-box ba-before"><strong class="ba-head">⚠️ Без компаса</strong>${st.before}</div>
+          <div class="ba-box ba-after"><strong class="ba-head">🛡️ З «Золотим Сувоєм»</strong>${st.after}</div>
+        </div>
+        <div class="skill-row">${st.skills.map(s => `<span class="skill-tag">✓ ${s}</span>`).join("")}</div>
+        <div class="compass-foot">
+          <div><strong>Природна перша книга для цього віку:</strong> ${st.rec}</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn sm" onclick="jumpFilter('${st.filter}')">Показати книги цього віку ↓</button>
+            <a class="btn sm bronze" href="https://zolotyjsuvij.github.io/demo/" target="_blank" rel="noopener">Відкрити Демо-місток →</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function jumpFilter(f) {
+      const btn = document.querySelector(`.f-btn[data-f="${f}"]`);
+      setFilter(f, btn);
+      document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 
     function setFilter(f, btn) {
       currentFilter = f;
@@ -291,7 +554,7 @@
           </div>
           <div class="card-actions">
             <button class="btn sm" onclick="openTeaser('${it.id}')">✨ Спробувати тизер</button>
-            <a class="btn sm bronze" href="${it.buyUrl}" target="_blank" rel="noopener">📩 Замовити</a>
+            <a class="btn sm bronze" href="${it.buyUrl}" target="_blank" rel="noopener">📩 Запитати / замовити</a>
           </div>
         </article>
       `).join("");
@@ -332,11 +595,52 @@
       }
     }
 
-    function closeTeaser() {
-      document.getElementById("teaserModal").classList.remove("open");
+    function closeTeaser() { document.getElementById("teaserModal").classList.remove("open"); }
+
+    function pickTopic(t, btn) {
+      currentTopic = t;
+      document.querySelectorAll(".topic-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    function sendQuietNote() {
+      const msg = document.getElementById("fbMsg").value.trim();
+      const contact = document.getElementById("fbContact").value.trim();
+      const st = document.getElementById("fbStatus");
+      if (msg.length < 3) {
+        st.className = "t-fb show err";
+        st.innerHTML = "Напишіть хоча б кілька слів у полі записки.";
+        return;
+      }
+      if (FEEDBACK_URL) {
+        st.className = "t-fb show ok";
+        st.innerHTML = "Надсилаємо вашу тиху записку…";
+        fetch(FEEDBACK_URL, {
+          method: "POST", mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ page: PAGE_NAME, topic: currentTopic, message: msg, contact: contact })
+        }).then(() => {
+          document.getElementById("fbMsg").value = "";
+          document.getElementById("fbContact").value = "";
+          st.className = "t-fb show ok";
+          st.innerHTML = "<strong>Дякуємо!</strong> Вашу записку тихо передано автору.";
+        }).catch(() => {
+          st.className = "t-fb show err";
+          st.innerHTML = "Не вдалося надіслати автоматично — напишіть напряму в <a href='https://www.instagram.com/ksunjka3/' target='_blank' rel='noopener'>@ksunjka3</a>.";
+        });
+      } else {
+        try {
+          const prev = JSON.parse(localStorage.getItem("zs_quiet_notes") || "[]");
+          prev.push({ date: new Date().toLocaleDateString("uk-UA"), topic: currentTopic, msg: msg });
+          localStorage.setItem("zs_quiet_notes", JSON.stringify(prev));
+        } catch (e) {}
+        st.className = "t-fb show ok";
+        st.innerHTML = `<strong>Записку збережено!</strong> Щоб поспілкуватися особисто, напишіть автору в <a href="https://www.instagram.com/ksunjka3/" target="_blank" rel="noopener">Instagram @ksunjka3</a>.`;
+      }
     }
 
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeTeaser(); });
+    setCompassStage(1);
     renderCatalog();
   </script>
 </body>
