@@ -262,6 +262,57 @@
       .age-ticks { grid-template-columns: repeat(2, 1fr); }
       .section-card { padding: 17px; }
     }
+
+    /* TWO DOORS STRIP */
+    .two-doors {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px; margin-bottom: 22px;
+    }
+    .door-link {
+      display: block; text-decoration: none; border-radius: var(--radius);
+      padding: 18px 20px; box-shadow: var(--shadow); transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .door-link:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(30,77,59,0.13); }
+    .door-link.d-new {
+      background: #FFF9E6; border: 2px solid var(--gold); color: #54370B;
+    }
+    .door-link.d-read {
+      background: var(--mint); border: 2px solid var(--emerald); color: var(--emerald-dark);
+    }
+    .door-link strong { display: block; font-size: 1.06rem; margin-bottom: 4px; color: var(--emerald); }
+    .door-link.d-new strong { color: var(--bronze); }
+    .door-link span { font-size: 0.9rem; display: block; }
+
+    /* ROUTE MAP */
+    .route-map {
+      background: #FFFDF7; border: 1.5px solid var(--gold); border-radius: var(--radius);
+      padding: 18px 20px; margin-bottom: 20px; box-shadow: var(--shadow);
+    }
+    .route-map h2 { margin: 0 0 10px; color: var(--emerald); font-size: 1.18rem; }
+    .route-steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 9px; margin-bottom: 11px;
+    }
+    .r-step {
+      background: var(--parchment); border: 1.5px solid #DFCFA9; border-radius: 11px;
+      padding: 10px 11px; text-align: center; cursor: pointer; transition: all 0.15s;
+    }
+    .r-step:hover { border-color: var(--emerald); background: var(--mint); }
+    .r-age { display: inline-block; font-size: 0.74rem; font-weight: 700; color: var(--white); background: var(--emerald); padding: 2px 9px; border-radius: 999px; margin-bottom: 4px; }
+    .r-step strong { display: block; color: var(--emerald-dark); font-size: 0.9rem; }
+    .r-step small { display: block; color: var(--muted); font-size: 0.76rem; margin-top: 2px; }
+    .route-tracks { display: flex; flex-wrap: wrap; gap: 8px; }
+    .r-track {
+      flex: 1 1 240px; font-size: 0.82rem; background: var(--mint); border: 1px dashed var(--gold);
+      border-radius: 9px; padding: 7px 11px; color: var(--emerald-dark);
+    }
+
+    .order-context {
+      background: #FFFBF0; border: 1.5px dashed var(--gold); border-radius: 12px;
+      padding: 13px 16px; margin-bottom: 22px; font-size: 0.91rem; text-align: center;
+    }
+    .sr-sep { font-size: 0; color: transparent; }
+    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
   </style>
 </head>
 <body>
@@ -284,6 +335,18 @@
   </header>
 
   <main class="container">
+
+    <!-- TWO DOORS STRIP -->
+    <section class="two-doors" aria-label="Дві двері входу">
+      <a class="door-link d-new" href="https://zolotyjsuvij.github.io/demo/" target="_blank" rel="noopener">
+        <strong>🎭 Я ще не знаю серію</strong>
+        <span>Подивіться за 3 хвилини, як доросла проблема перекладається мовою віку вашої дитини →</span>
+      </a>
+      <a class="door-link d-read" href="https://zolotyjsuvij.github.io/lab/" target="_blank" rel="noopener">
+        <strong>🧪 Я вже читаю книги · Міжтомний квест</strong>
+        <span>Спробуйте «Лабораторію Життєвих Рішень» або скануйте QR-код усередині вашої книги для повних тренажерів →</span>
+      </a>
+    </section>
 
     <!-- 1. INTERACTIVE AGE COMPASS & JOURNEY TIMELINE -->
     <section class="section-card warm">
@@ -321,7 +384,7 @@
         </div>
         <div class="mini-box">
           <strong>2. «Скинь на особисту картку» і пастка дропа</strong>
-          У 2026 році підліткам щодня пропонують «2 000 грн за переказ через їхню картку». Книги дають холодний імунітет і чітку межу: картка й КЕП — продовження паспорта.
+          У 2027 році підліткам щодня пропонують «2 000 грн за переказ через їхню картку». Книги дають холодний імунітет і чітку межу: картка й КЕП — продовження паспорта.
         </div>
         <div class="mini-box">
           <strong>3. Сірий конверт, погрози чи помилка під тиском</strong>
@@ -347,14 +410,32 @@
       </div>
     </section>
 
-    <!-- 4. FULL CATALOG SECTION (ALL 21 ITEMS) -->
+    <!-- VISUAL ROUTE MAP -->
+    <section class="route-map" aria-label="Карта маршруту серії">
+      <span class="pill bronze">Карта маршруту серії · Клікніть на сходинку, щоб відфільтрувати каталог</span>
+      <h2>Від першої казки про ярмарок — до першого самостійного договору</h2>
+      <div class="route-steps">
+        <div class="r-step" onclick="jumpFilter('3_5')"><span class="r-age">3,5–5 р.</span><strong>Перші стежки</strong><small>Вірші, склади й Шукалка</small></div>
+        <div class="r-step" onclick="jumpFilter('6_10')"><span class="r-age">6–10 р.</span><strong>Казки й Угоди</strong><small>Ярмарок, чек, Терези</small></div>
+        <div class="r-step" onclick="jumpFilter('10_13')"><span class="r-age">10–13 р.</span><strong>Вартові слів</strong><small>Детективи Д1–Д7</small></div>
+        <div class="r-step" onclick="jumpFilter('14_16')"><span class="r-age">14–16 р.</span><strong>Факти і строки</strong><small>Реалізм, Антидроп, суд</small></div>
+        <div class="r-step" onclick="jumpFilter('17_plus')"><span class="r-age">17+ / Дорослі</span><strong>Архітектори</strong><small>Довіра, ескроу, трасти</small></div>
+      </div>
+      <div class="route-tracks">
+        <div class="r-track">⚖️ <strong>Том 3 (8–15+ р.):</strong> математика грошей, баланс, інфляція + 6 робочих зошитів (А1–Б3)</div>
+        <div class="r-track">🔑 <strong>Том 4 (6–18+ р.):</strong> довіра, довіреність і захист активів у 4 вікових паралелях</div>
+        <div class="r-track">★ <strong>Спецкнига А (8–99 р.):</strong> «Це ти чи не ти?» — серце філософії всієї серії</div>
+      </div>
+    </section>
+
+    <!-- 4. FULL CATALOG SECTION (13 BOOKS + 8 WORKBOOKS) -->
     <section id="catalogSection" class="filter-panel">
       <div class="filter-head">
-        <h2>Обери книгу або робочий зошит (<span id="shownCount">21</span> позицій)</h2>
+        <h2>Обери книгу або квест-зошит (<span id="shownCount">13 книг + 8 квест-зошитів</span>)</h2>
         <input id="searchInput" class="search-box" type="search" placeholder="Пошук за темою чи назвою..." oninput="renderCatalog()" />
       </div>
       <div class="age-filters" role="tablist" aria-label="Фільтр за віком">
-        <button class="f-btn active" data-f="all" onclick="setFilter('all', this)">Усі (21)</button>
+        <button class="f-btn active" data-f="all" onclick="setFilter('all', this)">Усі (13 книг + 8 зошитів)</button>
         <button class="f-btn" data-f="3_5" onclick="setFilter('3_5', this)">🌱 3,5–5 років</button>
         <button class="f-btn" data-f="6_10" onclick="setFilter('6_10', this)">📖 6–10 років</button>
         <button class="f-btn" data-f="10_13" onclick="setFilter('10_13', this)">🧭 10–13 років</button>
@@ -365,6 +446,10 @@
     </section>
 
     <section id="catalogGrid" class="catalog-grid" aria-live="polite"></section>
+
+    <div class="order-context">
+      📩 <strong>Як замовити або подивитися розвороти?</strong> Натисніть <strong>«Запитати / замовити»</strong> і напишіть у дірект <a href="https://www.instagram.com/ksunjka3/" target="_blank" rel="noopener" style="color:var(--emerald); font-weight:700;">@ksunjka3</a> кодове слово <strong>СУВІЙ</strong> — надішлемо зразки сторінок і допоможемо спокійно обрати першу книгу саме під вік вашої дитини.
+    </div>
 
     <!-- 5. THREE PILLARS -->
     <section class="section-card mint">
@@ -403,7 +488,9 @@
           <label for="fbContact">Контакт, якщо потрібна відповідь (Instagram / Telegram / пошта — необов’язково):</label>
           <input id="fbContact" placeholder="Можна залишити порожнім" />
         </div>
+        <div class="hp-field" aria-hidden="true"><label for="fbTrap">Не заповнюйте</label><input id="fbTrap" tabindex="-1" autocomplete="off" /></div>
         <button type="button" class="btn sm" onclick="sendQuietNote()">Надіслати тиху записку</button>
+        <p style="font-size:0.8rem; color:var(--muted); margin:8px 0 0;">🔒 Записка летить лише автору. Нікуди більше.</p>
         <div id="fbStatus" class="t-fb"></div>
       </details>
     </section>
@@ -424,14 +511,14 @@
       <div id="mOpts"></div>
       <div id="mFeedback" class="t-fb"></div>
       <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
-        <a id="mBuyBtn" class="btn sm bronze" href="https://www.instagram.com/ksunjka3/" target="_blank" rel="noopener">📩 Запитати про книгу</a>
+        <a id="mBuyBtn" class="btn sm bronze" href="https://www.instagram.com/ksunjka3/" target="_blank" rel="noopener">📩 Написати «СУВІЙ» у дірект</a>
         <button class="btn sm light" onclick="closeTeaser()">Закрити</button>
       </div>
     </div>
   </div>
 
   <footer>
-    <strong>Сімейна освітньо-правова серія «Золотий Сувій» · Авторська методика © ДАРІКСАНВІКІ, 2026</strong><br>
+    <strong>Сімейна освітньо-правова серія «Золотий Сувій» · Авторська методика © ДАРІКСАНВІКІ, 2027</strong><br>
     Видання мають освітньо-пізнавальний характер і не замінюють індивідуальної консультації адвоката чи юриста. Кожна книга працює самодостатньо на папері.<br>
     <a class="teacher-bookmark" href="https://zolotyjsuvij.github.io/vchytel/">🎓 Окрема методична закладка для вчителів, ліцеїв і шкіл →</a>
   </footer>
@@ -533,7 +620,11 @@
         return hay.includes(q);
       });
 
-      document.getElementById("shownCount").textContent = items.length;
+      const bCnt = items.filter(x => x.type === "book").length;
+      const wCnt = items.filter(x => x.type === "workbook").length;
+      document.getElementById("shownCount").textContent = (bCnt && wCnt)
+        ? `${bCnt} книг + ${wCnt} квест-зошитів`
+        : (bCnt ? `${bCnt} книг` : `${wCnt} квест-зошитів`);
       if (!items.length) {
         grid.innerHTML = `<div class="item-card" style="grid-column:1/-1; text-align:center;"><h3>Нічого не знайдено за цим запитом</h3><p>Спробуйте очистити поле пошуку або обрати іншу вікову вкладку.</p></div>`;
         return;
@@ -543,7 +634,7 @@
         <article class="item-card ${it.type === 'workbook' ? 'workbook' : ''}">
           <div>
             <div class="card-top">
-              <span class="tag-series">${it.series}</span>
+              <span class="tag-series">${it.series}</span><span class="sr-sep"> · </span>
               <span class="tag-age">${it.ageLabel}</span>
             </div>
             <h3>${it.title}</h3>
@@ -604,6 +695,7 @@
     }
 
     function sendQuietNote() {
+      if (document.getElementById("fbTrap") && document.getElementById("fbTrap").value.trim() !== "") return;
       const msg = document.getElementById("fbMsg").value.trim();
       const contact = document.getElementById("fbContact").value.trim();
       const st = document.getElementById("fbStatus");
