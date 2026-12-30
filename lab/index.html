@@ -187,6 +187,34 @@
     }
     .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
     @media (max-width: 640px) { .card { padding: 16px; } }
+
+    .mayak-card {
+      background: linear-gradient(135deg, #FFFBF0 0%, #EEF6F1 100%);
+      border: 2px solid var(--gold); border-radius: var(--radius);
+      padding: 18px 20px; margin-bottom: 20px; box-shadow: var(--shadow);
+    }
+    .mayak-steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px; margin: 12px 0 8px;
+    }
+    .m-step {
+      background: var(--white); border: 1px solid #DFCFA9; border-radius: 10px;
+      padding: 11px 13px; font-size: 0.87rem;
+    }
+    .m-step strong { display: block; color: var(--emerald); margin-bottom: 3px; }
+
+    .house-corridor {
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 12px;
+      margin-top: 12px; padding-top: 10px; border-top: 1px dashed #DFCFA9;
+      font-size: 0.81rem;
+    }
+    .house-corridor a {
+      color: var(--emerald); text-decoration: none; font-weight: 700;
+      border-bottom: 1px dashed transparent; padding-bottom: 1px;
+    }
+    .house-corridor a:hover { color: var(--bronze); border-bottom-color: var(--bronze); }
+    .house-corridor .cur-door { color: var(--bronze); font-weight: 700; }
+    .house-corridor .sep { color: #C5B38E; }
   </style>
 </head>
 <body>
@@ -214,7 +242,7 @@
         <label class="bp-item"><input type="checkbox" value="T3" onchange="syncBackpack()" /><span><strong>Том 3</strong><br>Математика грошей і баланс</span></label>
         <label class="bp-item"><input type="checkbox" value="T4" onchange="syncBackpack()" /><span><strong>Том 4</strong><br>Довіра, довіреність, каса</span></label>
         <label class="bp-item"><input type="checkbox" value="SA" onchange="syncBackpack()" /><span><strong>Спецкнига А</strong><br>«Запис ≠ ти сам», перо й КЕП</span></label>
-        <label class="bp-item"><input type="checkbox" value="DG" onchange="syncBackpack()" /><span><strong>Цифрові гроші й ШІ</strong><br>Слово-маяк, BNPL, крипто</span></label>
+        <label class="bp-item"><input type="checkbox" value="DG" onchange="syncBackpack()" /><span><strong>Цифрові гроші й ШІ</strong><br><em>Цифровий спецмодуль (готується · 2027)</em></span></label>
       </div>
     </section>
 
@@ -253,6 +281,18 @@
       <div class="horizon-grid" id="horizonGrid"></div>
     </section>
 
+    <!-- 60-SECOND FAMILY RITUAL: "SLOVO-MAYAK" AGAINST AI VOICE DEEPFAKES -->
+    <section class="mayak-card" aria-label="Сімейний ритуал Слово-маяк">
+      <span class="pill bronze">Щит уже сьогодні · 60-секундний ритуал за вечерею</span>
+      <h2 style="margin:0 0 6px; color:var(--emerald); font-size:1.22rem;">🔑 Сімейне «Слово-маяк» проти ШІ-дипфейк дзвінків</h2>
+      <p style="margin:0; font-size:0.92rem;">Шахраї вже вміють за 10 секунд клонувати голос близького з голосового повідомлення й телефонувати дитині чи бабусі: <em>«Я в біді, терміново скинь гроші!»</em>. Проти цього працює один простий ритуал — його можна зробити просто сьогодні ввечері:</p>
+      <div class="mayak-steps">
+        <div class="m-step"><strong>1. Придумайте 1 кумедне слово</strong>Оберіть разом слово чи пару слів, яких немає у ваших соцмережах і які ви <em>ніколи не пишете в чатах</em> (наприклад, «фіолетовий борсук»).</div>
+        <div class="m-step"><strong>2. Покладіть слухавку й передзвоніть</strong>Якщо хтось дзвонить у паніці «голосом мами чи тата» — не сперечайтеся і не вслухайтеся в інтонацію. Скиньте виклик і наберіть збережений номер самі.</div>
+        <div class="m-step"><strong>3. Запитайте «Слово-маяк»</strong>Справжній рідний ніколи не образиться на перевірку. Поділіться цим правилом із дітьми, бабусею й дідусем — це найдешевший щит цифрової доби.</div>
+      </div>
+    </section>
+
     <!-- QUIET UNOBTRUSIVE FEEDBACK BOX -->
     <details class="quiet-box">
       <summary>
@@ -283,6 +323,7 @@
   <footer>
     <strong>Сімейна освітньо-правова серія «Золотий Сувій» · © ДАРІКСАНВІКІ, 2027</strong><br>
     Лабораторія має освітньо-пізнавальний характер і не замінює консультації адвоката чи юриста. Увесь прогрес зберігається лише локально у вашому браузері.
+    <nav class="house-corridor no-print" aria-label="Коридори будинку Золотого Сувою"><a href="https://zolotyjsuvij.github.io/">📚 Вітрина (13 книг + 8 зошитів)</a><span class="sep">·</span><a href="https://zolotyjsuvij.github.io/demo/">🎭 Демо для батьків</a><span class="sep">·</span><span class="cur-door">🧪 Лабораторія рішень</span><span class="sep">·</span><a href="https://zolotyjsuvij.github.io/vchytel/">🎓 Закладка для вчителя</a></nav>
   </footer>
 
   <script>
@@ -296,7 +337,7 @@
       T3: { short: "Том 3", name: "Математика грошей", book: "«Таємниця Залізних Терезів»" },
       T4: { short: "Том 4", name: "Довіра й безпека", book: "«Код Скляного Сейфа» / «Таємниця Трьох Ключів» / «Перший щит»" },
       SA: { short: "Спецкнига А", name: "Я і документи", book: "«Це ти чи не ти? 10 Золотих Ключів»" },
-      DG: { short: "Цифрові гроші й ШІ", name: "Слово-маяк і фінбезпека", book: "Спецмодуль D (2027)" }
+      DG: { short: "Цифрові гроші й ШІ", name: "Цифровий спецмодуль · готується 2027", book: "Цифровий Спецмодуль D (готується · 2027)" }
     };
 
     const CASES = {
