@@ -344,8 +344,9 @@
   <button type="button" id="toTopBtn" class="to-top-btn no-print" onclick="scrollToTopSmooth()" aria-label="Повернутися вгору" title="Повернутися вгору">↑</button>
 
   <script>
-    // Вставте сюди URL вашого Google Apps Script (з файлу feedback_script.txt):
-    const FEEDBACK_URL = "";
+    // Підключено до Google Форми «Золотий Сувій — Тиха скринька» (відповіді автоматично у Google Таблиці):
+    const FEEDBACK_URL = "https://docs.google.com/forms/d/e/1FAIpQLScYHzsH8HWVclaMftdMY9N7nIouUBgilNbZ350uiHJX7I5dGQ/formResponse";
+    const GFORM_FIELDS = { page: "entry.655862422", topic: "entry.1708388458", message: "entry.612157846", contact: "entry.1734745149" };
     const PAGE_NAME = "Лабораторія Життєвих Рішень (/lab/)";
 
     const PILLAR_NAMES = {
@@ -692,11 +693,15 @@
       if (FEEDBACK_URL) {
         st.className = "feedback show warn";
         st.innerHTML = "Надсилаємо записку…";
+        const formBody = new URLSearchParams();
+        formBody.append(GFORM_FIELDS.page, PAGE_NAME);
+        formBody.append(GFORM_FIELDS.topic, currentTopic);
+        formBody.append(GFORM_FIELDS.message, msg);
+        formBody.append(GFORM_FIELDS.contact, contact);
         fetch(FEEDBACK_URL, {
           method: "POST",
           mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ page: PAGE_NAME, topic: currentTopic, message: msg, contact: contact })
+          body: formBody
         }).then(() => {
           document.getElementById("fbMsg").value = "";
           document.getElementById("fbContact").value = "";
